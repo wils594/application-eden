@@ -3,16 +3,21 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Student;
 use App\Models\User;
+
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ParentController;
 use App\Http\Controllers\ParentStudentController;
+
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\GradeController;
 use App\Http\Controllers\Admin\BulletinController;
 use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ChatController;
 
-// Connexion et déconnexion
+// ==========================================
+// CONNEXION ET DÉCONNEXION ADMINISTRATION
+// ==========================================
+
 Route::get('/admin/login', [AuthController::class, 'showLogin'])
     ->name('admin.login');
 
@@ -23,15 +28,24 @@ Route::post('/admin/logout', [AuthController::class, 'logout'])
     ->middleware(['auth', 'admin'])
     ->name('admin.logout');
 
-// Page d'accueil publique
+// ==========================================
+// PAGE D'ACCUEIL PUBLIQUE
+// ==========================================
+
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Toutes les pages suivantes sont réservées à l'administration
+// ==========================================
+// ROUTES RÉSERVÉES À L'ADMINISTRATION
+// ==========================================
+
 Route::middleware(['auth', 'admin'])->group(function () {
 
-    // Tableau de bord
+    // --------------------------------------
+    // TABLEAU DE BORD
+    // --------------------------------------
+
     Route::get('/admin', function () {
         $totalEleves = Student::count();
         $totalParents = User::where('role', 'parent')->count();
@@ -40,33 +54,46 @@ Route::middleware(['auth', 'admin'])->group(function () {
             'totalEleves',
             'totalParents'
         ));
-    });
+    })->name('admin.dashboard');
 
-    // Élèves
+    // --------------------------------------
+    // GESTION DES ÉLÈVES
+    // --------------------------------------
+
     Route::get('/admin/eleves', function () {
         $eleves = Student::orderBy('last_name')->get();
 
         return view('eleves', compact('eleves'));
-    });
+    })->name('admin.eleves.index');
+
+    Route::get('/admin/eleves/ajouter', function () {
+        return view('ajouter-eleve');
+    })->name('admin.eleves.create');
 
     Route::post('/admin/eleves', [StudentController::class, 'store'])
         ->name('admin.eleves.store');
 
-   
-Route::get('/admin/eleves/ajouter', function () {
-    return view('ajouter-eleve');
-})->name('admin.eleves.create');
+    // --------------------------------------
+    // GESTION DES CLASSES
+    // --------------------------------------
 
-
-    // Classes
     Route::get('/admin/classes', function () {
         return 'Gestion des classes';
-    });
+    })->name('admin.classes.index');
 
-    // Parents et association avec les élèves
+    // --------------------------------------
+    // GESTION DES PARENTS
+    // --------------------------------------
+
+    // Liste des parents
     Route::get('/admin/parents', [ParentController::class, 'index'])
         ->name('admin.parents.index');
 
+    // Création d'un compte parent
+    Route::post('/admin/parents', [ParentController::class, 'store'])
+        ->name('admin.parents.store');
+
+    // Association des parents avec leurs élèves
     Route::get('/admin/parents/associer', [
         ParentStudentController::class,
         'index'
@@ -77,14 +104,20 @@ Route::get('/admin/eleves/ajouter', function () {
         'store'
     ])->name('admin.parents.associer.store');
 
-    // Notes
+    // --------------------------------------
+    // GESTION DES NOTES
+    // --------------------------------------
+
     Route::get('/admin/notes', [GradeController::class, 'index'])
         ->name('admin.notes.index');
 
     Route::post('/admin/notes', [GradeController::class, 'store'])
         ->name('admin.notes.store');
 
-    // Bulletins
+    // --------------------------------------
+    // GESTION DES BULLETINS
+    // --------------------------------------
+
     Route::get('/admin/bulletins', [BulletinController::class, 'index'])
         ->name('admin.bulletins.index');
 
@@ -113,37 +146,49 @@ Route::get('/admin/eleves/ajouter', function () {
         'preview'
     ])->name('admin.bulletins.preview');
 
-    // Annonces
-    Route::prefix('admin/annonces')->name('admin.annonces.')->group(function () {
-        Route::get('/', [AnnouncementController::class, 'index'])
-            ->name('index');
+    // --------------------------------------
+    // GESTION DES ANNONCES
+    // --------------------------------------
 
-        Route::get('/create', [AnnouncementController::class, 'create'])
-            ->name('create');
+    Route::prefix('admin/annonces')
+        ->name('admin.annonces.')
+        ->group(function () {
 
-        Route::post('/', [AnnouncementController::class, 'store'])
-            ->name('store');
+            Route::get('/', [AnnouncementController::class, 'index'])
+                ->name('index');
 
-        Route::delete('/{announcement}', [
-            AnnouncementController::class,
-            'destroy'
-        ])->name('destroy');
-    });
+            Route::get('/create', [AnnouncementController::class, 'create'])
+                ->name('create');
 
- 
-    // Messagerie de l'administration
+            Route::post('/', [AnnouncementController::class, 'store'])
+                ->name('store');
+
+            Route::delete('/{announcement}', [
+                AnnouncementController::class,
+                'destroy'
+            ])->name('destroy');
+        });
+
+    // --------------------------------------
+    // MESSAGERIE DE L'ADMINISTRATION
+    // --------------------------------------
+
     Route::get('/admin/messages', [ChatController::class, 'index'])
         ->name('admin.messages.index');
 
-    Route::get('/admin/messages/{conversation}', [ChatController::class, 'show'])
-        ->name('admin.messages.show');
+    Route::get('/admin/messages/{conversation}', [
+        ChatController::class,
+        'show'
+    ])->name('admin.messages.show');
 
-    Route::post('/admin/messages/{conversation}/reply', [ChatController::class, 'reply'])
-        ->name('admin.messages.reply');
+    Route::post('/admin/messages/{conversation}/reply', [
+        ChatController::class,
+        'reply'
+    ])->name('admin.messages.reply');
 
-    // Récupération automatique des messages
     Route::get('/admin/messages/{conversation}/fetch', [
         ChatController::class,
         'fetchMessages'
     ])->name('admin.messages.fetch');
+
 });

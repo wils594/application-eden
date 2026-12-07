@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../core/theme/app_theme.dart'; // ✅ import corrigé
+import '../../core/theme/app_theme.dart';
 
 class ReglagesScreen extends StatefulWidget {
   const ReglagesScreen({super.key});
@@ -11,18 +11,18 @@ class ReglagesScreen extends StatefulWidget {
 }
 
 class _ReglagesScreenState extends State<ReglagesScreen> {
-  // ═════════════════════════════════════════════
-  // 🎨 COULEURS DE MARQUE (identiques Light/Dark)
-  // ═════════════════════════════════════════════
-  static const Color primary = AppTheme.primary;
-  static const Color primaryDark = AppTheme.primaryDark;
+  // Palette stricte : Orange, Blanc, Noir
+  static const Color _orange = Color(0xFFE67E22);
+  static const Color _black = Color(0xFF000000);
+  static const Color _white = Color(0xFFFFFFFF);
 
+  // États inchangés
   bool notificationsEnabled = true;
   bool bulletinNotifications = true;
   bool announcementNotifications = true;
   bool messageNotifications = true;
 
-  /// Helper : SVG teinté
+  // Helper : SVG teinté
   Widget _svg({
     required String asset,
     required Color color,
@@ -39,63 +39,58 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      // Fond orange vif
+      backgroundColor: _orange,
+
+      // AppBar blanche avec coins arrondis en bas
       appBar: AppBar(
+        backgroundColor: _white,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleSpacing: 20,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        ),
         title: Row(
           children: [
-            // Logo dégradé bleu
             Container(
               width: 42,
               height: 42,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppTheme.primary, AppTheme.primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primary.withOpacity(0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+              decoration: const BoxDecoration(
+                color: _black,
+                shape: BoxShape.circle,
               ),
               padding: const EdgeInsets.all(10),
-              child: SvgPicture.asset(
-                'assets/icons/settings.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.white,
-                  BlendMode.srcIn,
-                ),
+              child: _svg(
+                asset: 'assets/icons/settings.svg',
+                color: _white,
+                size: 22,
               ),
             ),
-
             const SizedBox(width: 12),
-
-            Column(
+            const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   'Réglages',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppTheme.textDark(context),
+                    color: _black,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -0.3,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   'Préférences et sécurité',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppTheme.textMuted(context),
+                    color: _black,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
@@ -112,9 +107,7 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
             _buildHeader(),
             const SizedBox(height: 28),
 
-            // ═══════════════════════════════════════
-            // 🔔 Notifications
-            // ═══════════════════════════════════════
+            // Notifications
             _buildSectionTitle(context, 'Notifications'),
             _buildCard([
               _buildSwitchTile(
@@ -150,7 +143,7 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
               _buildDivider(context),
               _buildSwitchTile(
                 iconAsset: 'assets/icons/megaphone.svg',
-                title: 'Annonces de l\u2019école',
+                title: 'Annonces de l’école',
                 subtitle: 'Être informé des activités et communiqués',
                 value: announcementNotifications,
                 onChanged: notificationsEnabled
@@ -179,9 +172,7 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
 
             const SizedBox(height: 24),
 
-            // ═══════════════════════════════════════
-            // 🌙 Apparence (avec ValueListenableBuilder)
-            // ═══════════════════════════════════════
+            // Apparence
             _buildSectionTitle(context, 'Apparence'),
             _buildCard([
               ValueListenableBuilder<bool>(
@@ -202,9 +193,7 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
 
             const SizedBox(height: 24),
 
-            // ═══════════════════════════════════════
-            // 🔒 Compte et sécurité
-            // ═══════════════════════════════════════
+            // Compte et sécurité
             _buildSectionTitle(context, 'Compte et sécurité'),
             _buildCard([
               _buildActionTile(
@@ -229,22 +218,20 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
                 iconAsset: 'assets/icons/logout.svg',
                 title: 'Se déconnecter',
                 subtitle: 'Quitter votre compte École Eden',
-                color: Colors.red.shade700,
+                color: _black,
                 onTap: _confirmLogout,
               ),
             ]),
 
             const SizedBox(height: 24),
 
-            // ═══════════════════════════════════════
-            // ℹ️ À propos
-            // ═══════════════════════════════════════
+            // À propos
             _buildSectionTitle(context, 'À propos'),
             _buildCard([
               _buildActionTile(
                 iconAsset: 'assets/icons/info.svg',
-                title: 'À propos d\u2019École Eden',
-                subtitle: 'Informations sur l\u2019application',
+                title: 'À propos d’École Eden',
+                subtitle: 'Informations sur l’application',
                 onTap: () {
                   showAboutDialog(
                     context: context,
@@ -252,7 +239,7 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
                     applicationVersion: '1.0.0',
                     applicationLegalese:
                         'Application de suivi scolaire et de '
-                        'communication entre les parents et l\u2019école.',
+                        'communication entre les parents et l’école.',
                   );
                 },
               ),
@@ -268,11 +255,11 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
             ]),
 
             const SizedBox(height: 24),
-            Center(
+            const Center(
               child: Text(
                 'École Eden · Version 1.0.0',
                 style: TextStyle(
-                  color: AppTheme.textMuted(context),
+                  color: _white,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -285,72 +272,52 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 🎨 HEADER
-  // ═════════════════════════════════════════════
-
+  // Header : carte blanche avec zone orange
   Widget _buildHeader() {
     return Container(
-      padding: const EdgeInsets.all(22),
+      width: double.infinity,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppTheme.primary, AppTheme.primaryDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.primary.withOpacity(0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(32),
       ),
-      child: Row(
+      child: Column(
         children: [
           Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.22),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.white.withOpacity(0.35),
-                width: 1.5,
+            height: 90,
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              color: _orange,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(32),
               ),
             ),
-            padding: const EdgeInsets.all(15),
-            child: SvgPicture.asset(
-              'assets/icons/settings.svg',
-              colorFilter: const ColorFilter.mode(
-                Colors.white,
-                BlendMode.srcIn,
+            child: Center(
+              child: _svg(
+                asset: 'assets/icons/settings.svg',
+                color: _white,
+                size: 40,
               ),
             ),
           ),
-
-          const SizedBox(width: 16),
-
-          const Expanded(
+          const Padding(
+            padding: EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Personnalisez votre espace',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: _black,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -0.3,
                   ),
                 ),
-                SizedBox(height: 7),
+                SizedBox(height: 8),
                 Text(
-                  'Gérez vos préférences et la sécurité '
-                  'de votre compte.',
+                  'Gérez vos préférences et la sécurité de votre compte.',
                   style: TextStyle(
-                    color: Colors.white70,
+                    color: _black,
                     fontSize: 13,
                     height: 1.5,
                   ),
@@ -363,10 +330,6 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 🏷️ SECTION TITLE
-  // ═════════════════════════════════════════════
-
   Widget _buildSectionTitle(BuildContext context, String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -376,18 +339,22 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
             width: 4,
             height: 18,
             decoration: BoxDecoration(
-              color: AppTheme.primary,
+              color: _white,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
           const SizedBox(width: 10),
-          Text(
-            title,
-            style: TextStyle(
-              color: AppTheme.textDark(context),
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              letterSpacing: -0.3,
+          Flexible(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                color: _white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                letterSpacing: -0.3,
+              ),
             ),
           ),
         ],
@@ -395,23 +362,16 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 📦 CARD
-  // ═════════════════════════════════════════════
-
+  // Carte blanche avec grands arrondis
   Widget _buildCard(List<Widget> children) {
     return Container(
       decoration: BoxDecoration(
-        color: AppTheme.cardColor(context),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: _black.withOpacity(0.08),
+          width: 1.0,
+        ),
       ),
       child: Column(children: children),
     );
@@ -422,14 +382,11 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
       height: 1,
       thickness: 1,
       indent: 66,
-      color: AppTheme.border(context),
+      color: _black.withOpacity(0.08),
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 🔀 SWITCH TILE
-  // ═════════════════════════════════════════════
-
+  // Switch tile : icône dans un cercle orange
   Widget _buildSwitchTile({
     required String iconAsset,
     required String title,
@@ -448,56 +405,45 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: active
-              ? AppTheme.primarySoftColor(context)
-              : (AppTheme.isDark(context)
-                  ? const Color(0xFF2A2A2A)
-                  : const Color(0xFFF3F4F6)),
-          borderRadius: BorderRadius.circular(10),
-          border: active
-              ? Border.all(
-                  color: AppTheme.primary.withOpacity(0.15),
-                )
-              : null,
+          color: active ? _orange : _black.withOpacity(0.1),
+          shape: BoxShape.circle,
         ),
         padding: const EdgeInsets.all(10),
         child: _svg(
           asset: iconAsset,
-          color: active
-              ? AppTheme.primaryDark
-              : AppTheme.textMuted(context),
+          color: active ? _black : _black.withOpacity(0.4),
           size: 20,
         ),
       ),
       title: Text(
         title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: active
-              ? AppTheme.textDark(context)
-              : AppTheme.textMuted(context),
+          color: active ? _black : _black.withOpacity(0.4),
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
       ),
       subtitle: Text(
         subtitle,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: AppTheme.textMuted(context),
+          color: _black.withOpacity(0.6),
           fontSize: 12,
           height: 1.4,
           fontWeight: FontWeight.w500,
         ),
       ),
       value: value,
-      activeTrackColor: AppTheme.primary,
+      activeTrackColor: _orange,
+      activeColor: _black,
       onChanged: onChanged,
     );
   }
 
-  // ═════════════════════════════════════════════
-  // ▶️ ACTION TILE
-  // ═════════════════════════════════════════════
-
+  // Action tile : icône dans un cercle orange ou noir
   Widget _buildActionTile({
     required String iconAsset,
     required String title,
@@ -505,8 +451,8 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
     required VoidCallback onTap,
     Color? color,
   }) {
-    final itemColor = color ?? AppTheme.primaryDark;
     final isDestructive = color != null;
+    final itemColor = color ?? _black;
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(
@@ -517,51 +463,44 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
         width: 40,
         height: 40,
         decoration: BoxDecoration(
-          color: isDestructive
-              ? color.withOpacity(0.1)
-              : AppTheme.primarySoftColor(context),
-          borderRadius: BorderRadius.circular(10),
-          border: isDestructive
-              ? null
-              : Border.all(
-                  color: AppTheme.primary.withOpacity(0.15),
-                ),
+          color: isDestructive ? _black : _orange,
+          shape: BoxShape.circle,
         ),
         padding: const EdgeInsets.all(10),
         child: _svg(
           asset: iconAsset,
-          color: itemColor,
+          color: isDestructive ? _white : _black,
           size: 20,
         ),
       ),
       title: Text(
         title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: color ?? AppTheme.textDark(context),
+          color: isDestructive ? _black : _black,
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),
       ),
       subtitle: Text(
         subtitle,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          color: AppTheme.textMuted(context),
+          color: _black.withOpacity(0.6),
           fontSize: 12,
           fontWeight: FontWeight.w500,
         ),
       ),
       trailing: _svg(
         asset: 'assets/icons/chevron_right.svg',
-        color: AppTheme.textMuted(context),
+        color: _black,
         size: 18,
       ),
       onTap: onTap,
     );
   }
-
-  // ═════════════════════════════════════════════
-  // 💬 MESSAGES
-  // ═════════════════════════════════════════════
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -569,25 +508,29 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 🚪 CONFIRM LOGOUT
-  // ═════════════════════════════════════════════
-
   void _confirmLogout() {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
         ),
-        title: const Text('Se déconnecter ?'),
+        backgroundColor: _white,
+        title: const Text(
+          'Se déconnecter ?',
+          style: TextStyle(color: _black, fontWeight: FontWeight.bold),
+        ),
         content: const Text(
           'Voulez-vous vraiment quitter votre compte ?',
+          style: TextStyle(color: _black),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Annuler'),
+            child: const Text(
+              'Annuler',
+              style: TextStyle(color: _black),
+            ),
           ),
           TextButton(
             onPressed: () {
@@ -598,7 +541,10 @@ class _ReglagesScreenState extends State<ReglagesScreen> {
             },
             child: const Text(
               'Se déconnecter',
-              style: TextStyle(color: Colors.red),
+              style: TextStyle(
+                color: _orange,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],

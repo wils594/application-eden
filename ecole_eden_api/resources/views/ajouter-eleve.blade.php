@@ -5,102 +5,107 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ajouter un élève - École Eden</title>
 
-    <!-- ═══════════════════════════════════════════
-         BOOTSTRAP 5 (CDN)
-         ═══════════════════════════════════════════ -->
+    <!-- Bootstrap 5 (CDN) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        /* ═══════════════════════════════════════════
-           🎨 THÈME ÉCOLE EDEN
-           ═══════════════════════════════════════════ */
-        :root {
-            --eden-primary:      #2563eb;
-            --eden-primary-dark: #1d4ed8;
-            --eden-bg:           #f3f6fb;
-            --eden-text:         #1e293b;
-            --eden-text-muted:   #64748b;
-            --eden-border:       #e5eaf2;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            background: var(--eden-bg);
-            color: var(--eden-text);
+            margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: #1a2a3a; /* Bleu nuit profond */
+            color: #e2e8f0;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* ── Header ── */
+        /* Arrière-plan avec effet brumeux et dégradé sombre */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(251, 146, 60, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: -1;
+        }
+
+        /* ── Header (Glassmorphism) ── */
         .eden-header {
-            background: linear-gradient(120deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            padding: 22px 30px;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         .eden-header-logo {
             width: 46px;
             height: 46px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
 
-        .eden-header-logo svg { width: 24px; height: 24px; stroke: white; }
+        .eden-header-logo svg { width: 24px; height: 24px; stroke: #fb923c; }
 
         .eden-header h1 {
             margin: 0 0 4px;
             font-size: 22px;
             letter-spacing: -0.4px;
-            font-weight: 700;
+            font-weight: 600;
+            color: #ffffff;
         }
 
         .eden-header p {
             margin: 0;
-            color: #dbeafe;
+            color: #94a3b8;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 400;
         }
 
-        /* ── 🔙 Bouton retour ── */
+        /* Bouton retour */
         .eden-back-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 46px;
             height: 46px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            color: white;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
             text-decoration: none;
             flex-shrink: 0;
-            transition: background 0.18s ease, transform 0.18s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        .eden-back-btn svg {
-            width: 22px;
-            height: 22px;
-            stroke: currentColor;
-        }
+        .eden-back-btn svg { width: 22px; height: 22px; stroke: currentColor; }
 
         .eden-back-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.15);
             transform: translateX(-2px);
-            color: white;
+            color: #ffffff;
         }
 
-        /* ── Carte formulaire ── */
+        /* ── Carte formulaire en verre ── */
         .eden-card {
-            background: white;
-            padding: 28px;
-            border-radius: 14px;
-            border: 1px solid var(--eden-border);
-            box-shadow: 0 6px 18px rgba(15, 31, 61, 0.05);
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
         /* ── Champs avec icône ── */
@@ -110,40 +115,45 @@
 
         .eden-input-wrap > svg.icon-left {
             position: absolute;
-            left: 13px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            width: 17px;
-            height: 17px;
-            stroke: #94a3b8;
+            width: 18px;
+            height: 18px;
+            stroke: #64748b;
             pointer-events: none;
-            transition: stroke 0.15s ease;
+            transition: stroke 0.2s ease;
             z-index: 2;
         }
 
         .eden-input-wrap:focus-within > svg.icon-left {
-            stroke: var(--eden-primary);
+            stroke: #fb923c;
         }
 
         .eden-input-wrap .form-control,
         .eden-input-wrap .form-select {
-            padding-left: 40px;
-            border: 1px solid #dce4f0;
-            border-radius: 9px;
+            padding-left: 46px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
             font-size: 14px;
-            padding-top: 12px;
-            padding-bottom: 12px;
+            color: #ffffff;
+            padding-top: 14px;
+            padding-bottom: 14px;
             box-shadow: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
         .eden-input-wrap .form-control:focus,
         .eden-input-wrap .form-select:focus {
-            border-color: var(--eden-primary);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: #fb923c;
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
+            color: #ffffff;
         }
 
         .eden-input-wrap .form-control::placeholder {
-            color: #94a3b8;
+            color: #64748b;
         }
 
         /* Select : chevron personnalisé */
@@ -151,125 +161,136 @@
             appearance: none;
             -webkit-appearance: none;
             -moz-appearance: none;
-            padding-right: 40px;
+            padding-right: 46px;
             cursor: pointer;
             background-image: none;
         }
 
+        .eden-input-wrap .form-select option {
+            background: #1e293b;
+            color: #ffffff;
+        }
+
         .eden-input-wrap svg.chevron {
             position: absolute;
-            right: 13px;
+            right: 16px;
             top: 50%;
             transform: translateY(-50%);
-            width: 15px;
-            height: 15px;
-            stroke: #94a3b8;
+            width: 16px;
+            height: 16px;
+            stroke: #64748b;
             pointer-events: none;
             z-index: 2;
         }
 
         /* ── Labels ── */
         .eden-card .form-label {
-            font-size: 13.5px;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         /* ── Bandeau d'erreurs ── */
         .eden-alert-error {
-            background: #fef2f2;
-            color: #991b1b;
-            border: 1px solid #fecaca;
-            padding: 14px 16px;
-            border-radius: 10px;
+            background: rgba(248, 113, 113, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.2);
+            padding: 18px 20px;
+            border-radius: 20px;
             font-size: 13.5px;
         }
 
         .eden-alert-error svg {
-            width: 20px;
-            height: 20px;
-            stroke: #dc2626;
+            width: 22px;
+            height: 22px;
+            stroke: #f87171;
             flex-shrink: 0;
-            margin-top: 1px;
+            margin-top: 2px;
         }
 
         .eden-alert-error strong {
             display: block;
             margin-bottom: 6px;
-            color: #7f1d1d;
+            color: #fca5a5;
+            font-weight: 600;
         }
 
         .eden-alert-error ul {
             margin: 0;
-            padding-left: 18px;
+            padding-left: 20px;
         }
 
         .eden-alert-error li { margin-bottom: 3px; }
 
         /* ── Boutons ── */
         .btn-eden {
-            background: var(--eden-primary);
+            background: #fb923c;
             border: none;
-            color: white;
-            border-radius: 9px;
-            padding: 12px 20px;
+            color: #0f172a;
+            border-radius: 16px;
+            padding: 14px 24px;
             font-size: 14px;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: background 0.15s ease, transform 0.15s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
         .btn-eden:hover {
-            background: var(--eden-primary-dark);
-            color: white;
-            transform: translateY(-1px);
+            background: #f97316;
+            color: #0f172a;
+            transform: translateY(-2px);
         }
 
-        .btn-eden svg { width: 16px; height: 16px; stroke: currentColor; }
+        .btn-eden svg { width: 18px; height: 18px; stroke: currentColor; }
 
         .btn-eden-outline {
-            background: white;
-            color: #334155;
-            border: 1px solid #dce4f0;
-            border-radius: 9px;
-            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 14px 24px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: background 0.15s ease;
+            transition: background 0.2s ease;
+            text-decoration: none;
         }
 
         .btn-eden-outline:hover {
-            background: #f1f5f9;
-            color: #1e293b;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }
 
-        .btn-eden-outline svg { width: 16px; height: 16px; stroke: currentColor; }
+        .btn-eden-outline svg { width: 18px; height: 18px; stroke: currentColor; }
 
         /* ── Responsive ── */
         @media (max-width: 600px) {
-            .eden-card { padding: 20px; }
-            .eden-header { padding: 18px; }
+            .eden-card { padding: 24px; border-radius: 30px; }
+            .eden-header { padding: 16px; }
             .eden-header h1 { font-size: 18px; }
+            .eden-header-logo { width: 40px; height: 40px; }
+            .eden-back-btn { width: 40px; height: 40px; }
         }
     </style>
 </head>
 
 <body>
+    <!-- Arrière-plan sombre avec effet brumeux -->
+    <div class="bg-overlay"></div>
 
-    <!-- ═══════════════════════════════════════════
-         HEADER
-         ═══════════════════════════════════════════ -->
+    <!-- Header -->
     <header class="eden-header">
-        <div class="container-fluid" style="max-width: 1200px;">
+        <div class="container-fluid" style="max-width: 1000px;">
             <div class="d-flex align-items-center gap-3">
 
-                <!-- 🔙 BOUTON RETOUR -->
+                <!-- Bouton retour -->
                 <a href="{{ url('/admin/eleves') }}" class="eden-back-btn" title="Retour à la liste des élèves">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="19" y1="12" x2="5" y2="12"/>
@@ -291,21 +312,17 @@
         </div>
     </header>
 
-    <!-- ═══════════════════════════════════════════
-         MAIN
-         ═══════════════════════════════════════════ -->
+    <!-- Main -->
     <main class="container my-5" style="max-width: 900px;">
 
-        <div class="mb-4">
-            <h2 class="fw-bold mb-2" style="color:#0f1f3d;font-size:22px;letter-spacing:-0.3px;">Ajouter un élève</h2>
-            <p class="text-muted mb-0" style="font-size:14px;">Renseignez les informations de l'élève pour l'enregistrer.</p>
+        <div class="mb-5">
+            <h2 class="fw-light mb-2" style="color:#ffffff;font-size:32px;letter-spacing:-0.8px;">Ajouter un élève</h2>
+            <p class="mb-0" style="color:#94a3b8;font-size:15px;">Renseignez les informations de l'élève pour l'enregistrer.</p>
         </div>
 
         <div class="eden-card">
 
-            {{-- ═══════════════════════════════════════
-                 BANDEAU D'ERREURS
-                 ═══════════════════════════════════════ --}}
+            {{-- Bandeau d'erreurs --}}
             @if ($errors->any())
                 <div class="eden-alert-error d-flex gap-3 mb-4">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -324,13 +341,11 @@
                 </div>
             @endif
 
-            {{-- ═══════════════════════════════════════
-                 FORMULAIRE
-                 ═══════════════════════════════════════ --}}
+            {{-- Formulaire --}}
             <form action="{{ route('admin.eleves.store') }}" method="POST">
                 @csrf
 
-                <div class="row g-3">
+                <div class="row g-4">
 
                     {{-- Matricule (pleine largeur) --}}
                     <div class="col-12">
@@ -352,7 +367,7 @@
                             >
                         </div>
                         @error('matricule')
-                            <div class="text-danger mt-1" style="font-size:12.5px;font-weight:500;">{{ $message }}</div>
+                            <div class="text-danger mt-2" style="font-size:12.5px;color:#f87171 !important;">{{ $message }}</div>
                         @enderror
                     </div>
 
@@ -375,7 +390,7 @@
                             >
                         </div>
                         @error('last_name')
-                            <div class="text-danger mt-1" style="font-size:12.5px;font-weight:500;">{{ $message }}</div>
+                            <div class="text-danger mt-2" style="font-size:12.5px;color:#f87171 !important;">{{ $message }}</div>
                         @enderror
                     </div>
 
@@ -398,7 +413,7 @@
                             >
                         </div>
                         @error('first_name')
-                            <div class="text-danger mt-1" style="font-size:12.5px;font-weight:500;">{{ $message }}</div>
+                            <div class="text-danger mt-2" style="font-size:12.5px;color:#f87171 !important;">{{ $message }}</div>
                         @enderror
                     </div>
 
@@ -418,10 +433,11 @@
                                 name="date_of_birth"
                                 value="{{ old('date_of_birth') }}"
                                 class="form-control @error('date_of_birth') is-invalid @enderror"
+                                style="color-scheme: dark;"
                             >
                         </div>
                         @error('date_of_birth')
-                            <div class="text-danger mt-1" style="font-size:12.5px;font-weight:500;">{{ $message }}</div>
+                            <div class="text-danger mt-2" style="font-size:12.5px;color:#f87171 !important;">{{ $message }}</div>
                         @enderror
                     </div>
 
@@ -451,17 +467,15 @@
                             </svg>
                         </div>
                         @error('class_name')
-                            <div class="text-danger mt-1" style="font-size:12.5px;font-weight:500;">{{ $message }}</div>
+                            <div class="text-danger mt-2" style="font-size:12.5px;color:#f87171 !important;">{{ $message }}</div>
                         @enderror
                     </div>
 
                 </div>
 
-                {{-- ═══════════════════════════════════════
-                     ACTIONS
-                     ═══════════════════════════════════════ --}}
-                <div class="d-flex justify-content-end flex-wrap gap-2 mt-4">
-                    <a href="{{ url('/admin/eleves') }}" class="btn-eden-outline text-decoration-none">
+                {{-- Actions --}}
+                <div class="d-flex justify-content-end flex-wrap gap-3 mt-5">
+                    <a href="{{ url('/admin/eleves') }}" class="btn-eden-outline">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="19" y1="12" x2="5" y2="12"/>
                             <polyline points="12 19 5 12 12 5"/>
@@ -481,9 +495,7 @@
         </div>
     </main>
 
-    <!-- ═══════════════════════════════════════════
-         BOOTSTRAP JS (CDN)
-         ═══════════════════════════════════════════ -->
+    <!-- Bootstrap JS (CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

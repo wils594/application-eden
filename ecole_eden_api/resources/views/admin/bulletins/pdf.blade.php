@@ -22,7 +22,7 @@
         /* ── En-tête ── */
         .header {
             text-align: center;
-            border-bottom: 3px double #2563eb;
+            border-bottom: 2px solid #fb923c;
             padding-bottom: 14px;
             margin-bottom: 8px;
         }
@@ -30,7 +30,7 @@
         .school-name {
             font-size: 26px;
             font-weight: bold;
-            color: #1e40af;
+            color: #0f172a;
             letter-spacing: 1.5px;
             margin-bottom: 6px;
         }
@@ -51,22 +51,22 @@
         .title-main {
             font-size: 18px;
             font-weight: bold;
-            color: #1e40af;
+            color: #0f172a;
             letter-spacing: 3px;
             margin-bottom: 6px;
         }
 
         .title-term {
             display: inline-block;
-            background: #eff6ff;
-            color: #1e40af;
+            background: rgba(251, 146, 60, 0.1);
+            color: #c2410c;
             padding: 5px 16px;
             border-radius: 20px;
             font-size: 11px;
             font-weight: bold;
             letter-spacing: 1px;
             text-transform: uppercase;
-            border: 1px solid #93c5fd;
+            border: 1px solid rgba(251, 146, 60, 0.3);
         }
 
         /* ── Bloc infos ── */
@@ -74,20 +74,20 @@
             width: 100%;
             border-collapse: collapse;
             margin-bottom: 20px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #e2e8f0;
         }
 
         .info td {
             padding: 8px 10px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #e2e8f0;
             font-size: 10.5px;
             vertical-align: middle;
         }
 
         .label {
             font-weight: bold;
-            background: #eff6ff;
-            color: #1e40af;
+            background: rgba(251, 146, 60, 0.06);
+            color: #c2410c;
             width: 20%;
             font-size: 10px;
             text-transform: uppercase;
@@ -95,7 +95,7 @@
         }
 
         .value {
-            color: #0f1f3d;
+            color: #0f172a;
             font-weight: bold;
             width: 30%;
         }
@@ -108,10 +108,10 @@
         }
 
         .notes th {
-            background: #1e40af;
-            color: white;
+            background: #0f172a;
+            color: #ffffff;
             padding: 10px 6px;
-            border: 1px solid #1e40af;
+            border: 1px solid #0f172a;
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -122,7 +122,7 @@
 
         .notes td {
             padding: 9px 6px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #e2e8f0;
             font-size: 10.5px;
             vertical-align: middle;
         }
@@ -133,20 +133,20 @@
 
         .notes .subject {
             font-weight: bold;
-            color: #0f1f3d;
+            color: #0f172a;
         }
 
         .notes .grade {
             font-weight: bold;
-            color: #0f1f3d;
+            color: #0f172a;
         }
 
         /* Ligne moyenne pondérée */
         .notes tfoot td {
-            background: #eff6ff;
+            background: rgba(251, 146, 60, 0.08);
             font-weight: bold;
-            color: #1e40af;
-            border: 1px solid #93c5fd;
+            color: #c2410c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
             font-size: 11px;
             padding: 10px 6px;
         }
@@ -172,9 +172,9 @@
         .average {
             margin-top: 4px;
             padding: 14px 18px;
-            background: #eff6ff;
-            border: 2px solid #1e40af;
-            border-radius: 6px;
+            background: rgba(251, 146, 60, 0.08);
+            border: 2px solid #fb923c;
+            border-radius: 8px;
         }
 
         .average-table {
@@ -188,7 +188,7 @@
         }
 
         .average-label {
-            color: #1e40af;
+            color: #c2410c;
             font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
@@ -196,7 +196,7 @@
         }
 
         .average-value {
-            color: #1e40af;
+            color: #c2410c;
             font-size: 20px;
             font-weight: bold;
             letter-spacing: 0.5px;
@@ -204,7 +204,7 @@
         }
 
         .average-rank {
-            color: #1e40af;
+            color: #c2410c;
             font-size: 11px;
             font-weight: bold;
             text-align: right;
@@ -214,8 +214,8 @@
         /* ── Appréciation générale ── */
         .remarks {
             margin-top: 18px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
             padding: 0;
             overflow: hidden;
         }
@@ -225,8 +225,8 @@
             padding: 8px 12px;
             font-size: 10.5px;
             font-weight: bold;
-            color: #1e40af;
-            border-bottom: 1px solid #cbd5e1;
+            color: #0f172a;
+            border-bottom: 1px solid #e2e8f0;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -240,7 +240,7 @@
 
         .remarks-auto {
             font-size: 11px;
-            color: #0f1f3d;
+            color: #0f172a;
             font-weight: bold;
             margin-bottom: 12px;
         }
@@ -257,18 +257,18 @@
         /* ── Bloc absences ── */
         .absences {
             margin-top: 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
             overflow: hidden;
         }
 
         .absences-header {
-            background: #fef3c7;
+            background: rgba(251, 146, 60, 0.1);
             padding: 8px 12px;
             font-size: 10.5px;
             font-weight: bold;
-            color: #92400e;
-            border-bottom: 1px solid #fcd34d;
+            color: #c2410c;
+            border-bottom: 1px solid rgba(251, 146, 60, 0.3);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -277,7 +277,7 @@
             padding: 10px 12px;
             display: flex;
             justify-content: space-between;
-            color: #0f1f3d;
+            color: #0f172a;
             font-size: 10.5px;
         }
 
@@ -293,8 +293,8 @@
         .signatures td {
             width: 50%;
             padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
             text-align: center;
             vertical-align: top;
             background: #fafbfd;
@@ -302,7 +302,7 @@
 
         .signatures .role {
             font-weight: bold;
-            color: #1e40af;
+            color: #0f172a;
             font-size: 10.5px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -352,9 +352,7 @@
 
 <body>
 
-    {{-- ═══════════════════════════════════════════
-         EN-TÊTE
-         ═══════════════════════════════════════════ --}}
+    {{-- En-tête --}}
     <div class="header">
         <div class="school-name">ÉCOLE EDEN</div>
         <div class="subtitle">
@@ -362,17 +360,13 @@
         </div>
     </div>
 
-    {{-- ═══════════════════════════════════════════
-         TITRE
-         ═══════════════════════════════════════════ --}}
+    {{-- Titre --}}
     <div class="title">
         <div class="title-main">BULLETIN SCOLAIRE</div>
         <span class="title-term">{{ $bulletin->term }}</span>
     </div>
 
-    {{-- ═══════════════════════════════════════════
-         INFOS ÉLÈVE
-         ═══════════════════════════════════════════ --}}
+    {{-- Infos élève --}}
     <table class="info">
         <tr>
             <td class="label">Nom et prénom</td>
@@ -393,9 +387,7 @@
         </tr>
     </table>
 
-    {{-- ═══════════════════════════════════════════
-         TABLEAU DES NOTES
-         ═══════════════════════════════════════════ --}}
+    {{-- Tableau des notes --}}
     <table class="notes">
         <thead>
             <tr>
@@ -437,7 +429,6 @@
             @endforeach
         </tbody>
 
-        {{-- ✅ Ligne récapitulative : total points + total coefficients --}}
         <tfoot>
             <tr>
                 <td colspan="2" class="center">
@@ -457,9 +448,7 @@
         </tfoot>
     </table>
 
-    {{-- ═══════════════════════════════════════════
-         MOYENNE GÉNÉRALE
-         ═══════════════════════════════════════════ --}}
+    {{-- Moyenne générale --}}
     <div class="average">
         <table class="average-table">
             <tr>
@@ -483,14 +472,11 @@
         </table>
     </div>
 
-    {{-- ═══════════════════════════════════════════
-         APPRÉCIATION GÉNÉRALE
-         ═══════════════════════════════════════════ --}}
+    {{-- Appréciation générale --}}
     <div class="remarks">
         <div class="remarks-header">Appréciation générale</div>
         <div class="remarks-body">
 
-            {{-- ✅ Appréciation automatique selon la moyenne --}}
             <div class="remarks-auto">
                 @if ($average >= 16)
                     Félicitations ! Élève excellent, continue ainsi.
@@ -505,15 +491,12 @@
                 @endif
             </div>
 
-            {{-- Lignes pour appréciation manuscrite --}}
             <div class="remarks-line"></div>
             <div class="remarks-line"></div>
         </div>
     </div>
 
-    {{-- ═══════════════════════════════════════════
-         ABSENCES (si disponibles)
-         ═══════════════════════════════════════════ --}}
+    {{-- Absences --}}
     @if(isset($absences))
         <div class="absences">
             <div class="absences-header">Assiduité</div>
@@ -525,9 +508,7 @@
         </div>
     @endif
 
-    {{-- ═══════════════════════════════════════════
-         SIGNATURES
-         ═══════════════════════════════════════════ --}}
+    {{-- Signatures --}}
     <table class="signatures">
         <tr>
             <td>
@@ -543,9 +524,7 @@
         </tr>
     </table>
 
-    {{-- ═══════════════════════════════════════════
-         PIED DE PAGE
-         ═══════════════════════════════════════════ --}}
+    {{-- Pied de page --}}
     <div class="footer">
         École Eden — Bulletin scolaire généré par le système de gestion scolaire.
         <span class="generated">

@@ -5,118 +5,214 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion des élèves - École Eden</title>
 
-    <!-- ═══════════════════════════════════════════
-         BOOTSTRAP 5 (CDN)
-         ═══════════════════════════════════════════ -->
+    <!-- Bootstrap 5 (CDN) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
-        /* ═══════════════════════════════════════════
-           🎨 THÈME ÉCOLE EDEN (par-dessus Bootstrap)
-           ═══════════════════════════════════════════ */
-        :root {
-            --eden-primary:        #2563eb;
-            --eden-primary-dark:   #1d4ed8;
-            --eden-bg:             #f3f6fb;
-            --eden-text:           #1e293b;
-            --eden-text-muted:     #64748b;
-            --eden-border:         #e5eaf2;
-        }
+        * { box-sizing: border-box; }
 
         body {
-            background: var(--eden-bg);
-            color: var(--eden-text);
+            margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: #1a2a3a; /* Bleu nuit profond */
+            color: #e2e8f0;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* ── Header personnalisé ── */
-        .eden-header {
-            background: linear-gradient(120deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            padding: 22px 30px;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+        /* Arrière-plan avec effet brumeux et dégradé sombre */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(251, 146, 60, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: -1;
         }
 
-        .eden-header-logo {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        /* ── Navigation flottante (Glassmorphism) ── */
+        .eden-nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 16px 28px;
+            margin: 20px auto;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .eden-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .eden-nav-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
 
-        .eden-header-logo svg { width: 24px; height: 24px; stroke: white; }
+        .eden-nav-logo svg { width: 24px; height: 24px; fill: #fb923c; }
 
-        .eden-header h1 {
-            margin: 0 0 4px;
-            font-size: 22px;
-            letter-spacing: -0.4px;
-            font-weight: 700;
+        .eden-nav-title {
+            display: flex;
+            flex-direction: column;
         }
 
-        .eden-header p {
+        .eden-nav-title h1 {
             margin: 0;
-            color: #dbeafe;
-            font-size: 13px;
-            font-weight: 500;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            color: #ffffff;
         }
 
-        /* ── Bouton principal ── */
-        .btn-eden {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            border: none;
-            color: white;
-            border-radius: 10px;
-            padding: 12px 18px;
-            font-size: 14px;
-            font-weight: 600;
-            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        .eden-nav-title p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .eden-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Compteur d'élèves */
+        .eden-count {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .eden-count svg { width: 16px; height: 16px; stroke: #fb923c; }
+
+        /* Bouton Ajouter (Orange) */
+        .btn-eden {
+            background: #fb923c;
+            border: none;
+            color: #0f172a;
+            border-radius: 16px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
         .btn-eden:hover {
-            background: linear-gradient(135deg, #1d4ed8, #1e40af);
-            color: white;
+            background: #f97316;
+            color: #0f172a;
             transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.4);
         }
 
-        .btn-eden svg { width: 17px; height: 17px; stroke: currentColor; }
+        .btn-eden svg { width: 18px; height: 18px; stroke: currentColor; }
 
-        /* ── Bouton secondaire ── */
+        /* Bouton secondaire (Glass) */
         .btn-eden-outline {
-            background: white;
-            color: #334155;
-            border: 1px solid var(--eden-border);
-            border-radius: 10px;
-            padding: 12px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 12px 20px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 3px 10px rgba(15, 31, 61, 0.04);
-            transition: all 0.18s ease;
+            text-decoration: none;
+            transition: background 0.2s ease;
         }
 
         .btn-eden-outline:hover {
-            background: #f1f5f9;
-            color: #1e293b;
-            border-color: #cbd5e1;
-            box-shadow: 0 8px 18px rgba(15, 31, 61, 0.08);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
         }
 
-        .btn-eden-outline svg { width: 17px; height: 17px; stroke: currentColor; }
+        .btn-eden-outline svg { width: 18px; height: 18px; stroke: currentColor; }
 
-        /* ── Champ recherche ── */
+        /* ── Contenu principal ── */
+        .eden-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* Bandeau de succès */
+        .eden-success {
+            background: rgba(34, 197, 94, 0.1);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: 16px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .eden-success svg { width: 22px; height: 22px; stroke: #4ade80; flex-shrink: 0; }
+
+        /* Titre de section */
+        .eden-section-title {
+            margin-bottom: 24px;
+        }
+
+        .eden-section-title h2 {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: -0.6px;
+            margin: 0 0 6px;
+        }
+
+        .eden-section-title p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* ── Barre de recherche + retour ── */
+        .eden-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
         .eden-search {
             position: relative;
             flex: 1;
@@ -125,44 +221,45 @@
 
         .eden-search > svg {
             position: absolute;
-            left: 14px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
             width: 18px;
             height: 18px;
-            stroke: #94a3b8;
+            stroke: #64748b;
             pointer-events: none;
             z-index: 2;
         }
 
         .eden-search input {
             width: 100%;
-            padding: 12px 42px 12px 42px;
-            border: 1px solid var(--eden-border);
-            border-radius: 10px;
+            padding: 14px 46px 14px 46px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
             font-size: 14px;
-            background: white;
-            color: var(--eden-text);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
             outline: none;
-            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
         .eden-search input:focus {
-            border-color: var(--eden-primary);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            border-color: #fb923c;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
         }
 
-        .eden-search input::placeholder { color: #94a3b8; }
+        .eden-search input::placeholder { color: #64748b; }
 
-        /* ── Bouton reset dans la recherche ── */
+        /* Bouton reset */
         .eden-search-reset {
             position: absolute;
-            right: 8px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
             background: transparent;
             border: none;
             padding: 0;
@@ -170,181 +267,163 @@
             display: none;
             align-items: center;
             justify-content: center;
-            color: #94a3b8;
+            color: #64748b;
             z-index: 3;
         }
 
-        .eden-search-reset:hover { background: #f1f5f9; color: #475569; }
+        .eden-search-reset:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
         .eden-search-reset.visible { display: flex; }
         .eden-search-reset svg { width: 16px; height: 16px; stroke: currentColor; }
 
-        /* ── Badge compteur dans le header ── */
-        .eden-header-count {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: white;
-        }
-
-        .eden-header-count svg { width: 16px; height: 16px; stroke: currentColor; }
-
-        /* ── Table ── */
-        .eden-table {
-            background: white;
-            border-radius: 16px;
-            border: 1px solid var(--eden-border);
-            box-shadow: 0 6px 18px rgba(15, 31, 61, 0.05);
+        /* ── Tableau en verre ── */
+        .eden-table-wrap {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
             overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
-        .eden-table table { margin-bottom: 0; }
+        .eden-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
         .eden-table thead th {
-            background: #f8fafc;
-            color: #475569;
-            font-size: 12px;
-            font-weight: 700;
+            background: rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            border-bottom: 1px solid #eef2f8;
-            padding: 15px;
+            letter-spacing: 1px;
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .eden-table tbody td {
-            padding: 15px;
+            padding: 18px 20px;
             font-size: 14px;
+            color: #e2e8f0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
             vertical-align: middle;
-            border-bottom: 1px solid #eef2f8;
         }
 
-        .eden-table tbody tr:hover { background: #f8fafc; }
         .eden-table tbody tr:last-child td { border-bottom: none; }
 
-        /* ── Badges ── */
-        .badge-eden {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #dcfce7;
-            color: #166534;
-            padding: 5px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
+        .eden-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.04);
         }
 
-        .badge-eden::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #16a34a;
-        }
-
-        /* ── Boutons d'action ── */
+        /* Boutons d'action */
         .action-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--eden-border);
-            background: white;
-            color: #475569;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            color: #94a3b8;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.15s ease;
+            transition: all 0.2s ease;
             padding: 0;
         }
 
         .action-btn svg { width: 16px; height: 16px; stroke: currentColor; }
 
-        .action-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15, 31, 61, 0.08); }
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
 
-        .action-btn.edit:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
-        .action-btn.delete:hover { background: #fef2f2; border-color: #dc2626; color: #dc2626; }
+        .action-btn.edit:hover { color: #fb923c; border-color: rgba(251, 146, 60, 0.4); }
+        .action-btn.delete:hover { color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
 
-        /* ── État vide ── */
+        /* État vide */
         .empty-icon {
-            width: 76px;
-            height: 76px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
-            background: #eff6ff;
+            background: rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .empty-icon svg { width: 36px; height: 36px; stroke: #2563eb; }
+        .empty-icon svg { width: 38px; height: 38px; stroke: #fb923c; }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .eden-nav {
+                flex-direction: column;
+                border-radius: 30px;
+                padding: 16px;
+                top: 10px;
+            }
+            .eden-nav-right {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            .eden-section-title h2 { font-size: 24px; }
+        }
+
+        @media (max-width: 600px) {
+            .eden-nav { margin: 12px; padding: 14px; }
+            .eden-nav-title h1 { font-size: 16px; }
+            .eden-nav-title p { font-size: 11px; }
+            .eden-nav-logo { width: 38px; height: 38px; }
+            .eden-count { font-size: 12px; padding: 6px 12px; }
+            .btn-eden, .btn-eden-outline { padding: 10px 16px; font-size: 13px; }
+            .eden-content { padding: 0 12px 30px; }
+            .eden-search { max-width: 100%; }
+            .eden-table-wrap { border-radius: 24px; }
+            .eden-table thead th, .eden-table tbody td { padding: 14px 12px; font-size: 13px; }
+        }
     </style>
 </head>
 
 <body>
-    <!-- ═══════════════════════════════════════════
-         HEADER
-         ═══════════════════════════════════════════ -->
-    <header class="eden-header">
-        <div class="container-fluid" style="max-width: 1200px;">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="eden-header-logo">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1>École Eden</h1>
-                        <p>Administration — Gestion des élèves</p>
-                    </div>
-                </div>
+    <!-- Arrière-plan sombre avec effet brumeux -->
+    <div class="bg-overlay"></div>
 
-                <!-- ✅ Compteur d'élèves -->
-                <div class="eden-header-count">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                        <circle cx="9" cy="7" r="4"/>
-                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                    </svg>
-                    {{ $eleves->count() }} élève(s)
-                </div>
+    <!-- ═══════════════════════════════════════════
+         NAVIGATION FLOTTANTE (Glassmorphism)
+         ═══════════════════════════════════════════ -->
+    <nav class="eden-nav">
+        <div class="eden-nav-left">
+            <div class="eden-nav-logo">
+                <!-- Icône feuille orange (style WoodNest) -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+                </svg>
+            </div>
+            <div class="eden-nav-title">
+                <h1>École Eden</h1>
+                <p>Administration — Gestion des élèves</p>
             </div>
         </div>
-    </header>
 
-    <!-- ═══════════════════════════════════════════
-         MAIN
-         ═══════════════════════════════════════════ -->
-    <main class="container-fluid py-4" style="max-width: 1200px;">
-
-        {{-- ✅ Bandeau de succès Bootstrap --}}
-        @if (session('success'))
-            <div class="alert alert-success d-flex align-items-center gap-3 border-0 rounded-3 mb-4"
-                 style="background:#dcfce7;color:#166534;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <polyline points="22 4 12 14.01 9 11.01"/>
+        <div class="eden-nav-right">
+            <!-- Compteur d'élèves -->
+            <div class="eden-count">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                 </svg>
-                <span class="fw-semibold">{{ session('success') }}</span>
-            </div>
-        @endif
-
-        {{-- ── Titre + bouton ajouter ── --}}
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-            <div>
-                <h2 class="fw-bold mb-1" style="color:#0f1f3d;font-size:20px;">Liste des élèves</h2>
-                <p class="text-muted mb-0" style="font-size:13.5px;">Consulte et recherche les élèves de l'établissement.</p>
+                {{ $eleves->count() }} élève(s)
             </div>
 
-            <a href="{{ url('/admin/eleves/ajouter') }}" class="btn-eden text-decoration-none">
+            <!-- Bouton Ajouter (Orange) -->
+            <a href="{{ url('/admin/eleves/ajouter') }}" class="btn-eden">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"/>
                     <line x1="5" y1="12" x2="19" y2="12"/>
@@ -352,9 +431,32 @@
                 Ajouter un élève
             </a>
         </div>
+    </nav>
 
-        {{-- ── recherche  retour ── --}}
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <!-- ═══════════════════════════════════════════
+         CONTENU PRINCIPAL
+         ═══════════════════════════════════════════ -->
+    <main class="eden-content">
+
+        {{-- Bandeau de succès --}}
+        @if (session('success'))
+            <div class="eden-success">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                <span class="fw-semibold">{{ session('success') }}</span>
+            </div>
+        @endif
+
+        {{-- Titre de section --}}
+        <div class="eden-section-title">
+            <h2>Liste des élèves</h2>
+            <p>Consulte et recherche les élèves de l'établissement.</p>
+        </div>
+
+        {{-- Barre de recherche + retour --}}
+        <div class="eden-toolbar">
             <div class="eden-search">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/>
@@ -374,7 +476,7 @@
                 </button>
             </div>
 
-            <a href="/admin" class="btn-eden-outline text-decoration-none">
+            <a href="/admin" class="btn-eden-outline">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="19" y1="12" x2="5" y2="12"/>
                     <polyline points="12 19 5 12 12 5"/>
@@ -383,86 +485,86 @@
             </a>
         </div>
 
-        {{-- ── Tableau ── --}}
-        <div class="eden-table table-responsive">
-            <table class="table align-middle mb-0">
-                <thead>
-                    <tr>
-                        <th>Matricule</th>
-                        <th>Nom</th>
-                        <th>Prénom</th>
-                        <th>Classe</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="listeEleves">
-                    @forelse ($eleves as $eleve)
+        {{-- Tableau --}}
+        <div class="eden-table-wrap">
+            <div class="table-responsive">
+                <table class="eden-table">
+                    <thead>
                         <tr>
-                            <td>{{ $eleve->matricule }}</td>
-                            <td>{{ $eleve->last_name }}</td>
-                            <td>{{ $eleve->first_name }}</td>
-                            <td>{{ $eleve->class_name }}</td>
-                            <td>
-                                <div class="d-flex gap-2">
-                                    <a href="{{ url('/admin/eleves/' . $eleve->id . '/modifier') }}"
-                                       class="action-btn edit"
-                                       title="Modifier">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M12 20h9"/>
-                                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                                        </svg>
-                                    </a>
+                            <th>Matricule</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Classe</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
 
-                                    <form action="{{ url('/admin/eleves/' . $eleve->id) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Supprimer cet élève ?');"
-                                          class="d-inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit"
-                                                class="action-btn delete"
-                                                title="Supprimer">
+                    <tbody id="listeEleves">
+                        @forelse ($eleves as $eleve)
+                            <tr>
+                                <td>{{ $eleve->matricule }}</td>
+                                <td>{{ $eleve->last_name }}</td>
+                                <td>{{ $eleve->first_name }}</td>
+                                <td>{{ $eleve->class_name }}</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ url('/admin/eleves/' . $eleve->id . '/modifier') }}"
+                                           class="action-btn edit"
+                                           title="Modifier">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <polyline points="3 6 5 6 21 6"/>
-                                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                                                <path d="M10 11v6"/>
-                                                <path d="M14 11v6"/>
-                                                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
                                             </svg>
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="text-center py-5">
-                                <div class="d-flex flex-column align-items-center gap-3">
-                                    <div class="empty-icon">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                            <circle cx="9" cy="7" r="4"/>
-                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                                        </svg>
+                                        </a>
+
+                                        <form action="{{ url('/admin/eleves/' . $eleve->id) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Supprimer cet élève ?');"
+                                              class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                    class="action-btn delete"
+                                                    title="Supprimer">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <polyline points="3 6 5 6 21 6"/>
+                                                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                                                    <path d="M10 11v6"/>
+                                                    <path d="M14 11v6"/>
+                                                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                                                </svg>
+                                            </button>
+                                        </form>
                                     </div>
-                                    <p class="fw-semibold mb-0" style="color:#0f1f3d;">Aucun élève enregistré pour le moment.</p>
-                                    <p class="text-muted mb-0" style="font-size:13px;max-width:320px;">
-                                        Les élèves ajoutés apparaîtront ici automatiquement.
-                                    </p>
-                                </div>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
+                                    <div class="d-flex flex-column align-items-center gap-3">
+                                        <div class="empty-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                                <circle cx="9" cy="7" r="4"/>
+                                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                            </svg>
+                                        </div>
+                                        <p class="fw-semibold mb-0" style="color:#ffffff;">Aucun élève enregistré pour le moment.</p>
+                                        <p class="mb-0" style="font-size:13px;color:#94a3b8;max-width:320px;">
+                                            Les élèves ajoutés apparaîtront ici automatiquement.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </main>
 
-    <!-- ═══════════════════════════════════════════
-         BOOTSTRAP JS (CDN)
-         ═══════════════════════════════════════════ -->
+    <!-- Bootstrap JS (CDN) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
@@ -500,8 +602,8 @@
                                     <line x1="21" y1="21" x2="16.65" y2="16.65"/>
                                 </svg>
                             </div>
-                            <p class="fw-semibold mb-0" style="color:#0f1f3d;">Aucun élève ne correspond à votre recherche.</p>
-                            <p class="text-muted mb-0" style="font-size:13px;">Essayez avec un autre mot-clé.</p>
+                            <p class="fw-semibold mb-0" style="color:#ffffff;">Aucun élève ne correspond à votre recherche.</p>
+                            <p class="mb-0" style="font-size:13px;color:#94a3b8;">Essayez avec un autre mot-clé.</p>
                         </div>
                     </td>
                 `;

@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../core/theme/app_theme.dart'; // ✅ import corrigé
-
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  // ═════════════════════════════════════════════
-  // 🎨 COULEURS DE MARQUE (identiques Light/Dark)
-  // ═════════════════════════════════════════════
-  static const Color primary = AppTheme.primary;
-  static const Color primaryDark = AppTheme.primaryDark;
+  // Palette stricte : Orange, Blanc, Noir
+  static const Color _orange = Color(0xFFE67E22);
+  static const Color _black = Color(0xFF000000);
+  static const Color _white = Color(0xFFFFFFFF);
 
-  /// Helper : SVG teinté
+  // Helper : SVG teinté
   Widget _svg({
     required String asset,
     required Color color,
@@ -29,63 +26,59 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      // Fond orange vif
+      backgroundColor: _orange,
+
+      // AppBar blanche avec coins arrondis en bas
       appBar: AppBar(
+        backgroundColor: _white,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleSpacing: 20,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        ),
         title: Row(
           children: [
-            // Logo dégradé bleu
+            // Logo circulaire noir
             Container(
               width: 42,
               height: 42,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppTheme.primary, AppTheme.primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primary.withOpacity(0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+              decoration: const BoxDecoration(
+                color: _black,
+                shape: BoxShape.circle,
               ),
               padding: const EdgeInsets.all(10),
-              child: SvgPicture.asset(
-                'assets/icons/user.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.white,
-                  BlendMode.srcIn,
-                ),
+              child: _svg(
+                asset: 'assets/icons/user.svg',
+                color: _white,
+                size: 22,
               ),
             ),
-
             const SizedBox(width: 12),
-
-            Column(
+            const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   'Mon profil',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppTheme.textDark(context),
+                    color: _black,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -0.3,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   'Gérez vos informations',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppTheme.textMuted(context),
+                    color: _black,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
@@ -148,11 +141,11 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 24),
             _buildLogoutButton(context),
             const SizedBox(height: 20),
-            Center(
+            const Center(
               child: Text(
                 'École Eden • Espace parents',
                 style: TextStyle(
-                  color: AppTheme.textMuted(context),
+                  color: _white,
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -164,52 +157,34 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // En-tête du profil : carte blanche avec avatar orange
   Widget _buildProfileHeader(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppTheme.cardColor(context),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(32),
+        border: Border.all(
+          color: _black.withOpacity(0.08),
+          width: 1.0,
+        ),
       ),
       child: Column(
         children: [
-          // Avatar dégradé bleu avec initiales
+          // Avatar circulaire orange avec initiales noires
           Container(
             width: 88,
             height: 88,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [AppTheme.primary, AppTheme.primaryDark],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+            decoration: const BoxDecoration(
+              color: _orange,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: AppTheme.cardColor(context),
-                width: 4,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.primary.withOpacity(0.4),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
             ),
             alignment: Alignment.center,
             child: const Text(
               'NP',
               style: TextStyle(
-                color: Colors.white,
+                color: _black,
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 0.5,
@@ -217,33 +192,33 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
+          const Text(
             'Nom du parent',
             style: TextStyle(
-              color: AppTheme.textDark(context),
+              color: _black,
               fontSize: 20,
               fontWeight: FontWeight.bold,
               letterSpacing: -0.3,
             ),
           ),
           const SizedBox(height: 6),
-          Text(
+          const Text(
             'Compte parent',
             style: TextStyle(
-              color: AppTheme.textMuted(context),
+              color: _black,
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
           ),
           const SizedBox(height: 14),
-          // Badge "Espace parents" (vert conservé)
+          // Badge "Espace parents" noir avec texte blanc
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 6,
             ),
             decoration: BoxDecoration(
-              color: const Color(0xFFDCFCE7),
+              color: _black,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -253,15 +228,17 @@ class ProfileScreen extends StatelessWidget {
                   width: 6,
                   height: 6,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF166534),
+                    color: _orange,
                     shape: BoxShape.circle,
                   ),
                 ),
                 const SizedBox(width: 6),
                 const Text(
                   'Espace parents',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Color(0xFF166534),
+                    color: _white,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -277,8 +254,8 @@ class ProfileScreen extends StatelessWidget {
   Widget _buildSectionTitle(BuildContext context, String title) {
     return Text(
       title,
-      style: TextStyle(
-        color: AppTheme.textDark(context),
+      style: const TextStyle(
+        color: _white,
         fontSize: 16,
         fontWeight: FontWeight.bold,
         letterSpacing: -0.2,
@@ -286,20 +263,17 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // Carte des informations personnelles (blanche)
   Widget _buildInfoCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppTheme.cardColor(context),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.border(context)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: _black.withOpacity(0.08),
+          width: 1.0,
+        ),
       ),
       child: Column(
         children: [
@@ -308,13 +282,13 @@ class ProfileScreen extends StatelessWidget {
             label: 'Nom complet',
             value: 'À renseigner',
           ),
-          Divider(height: 24, color: AppTheme.border(context)),
+          Divider(height: 24, color: _black.withOpacity(0.08)),
           _InfoRow(
             iconAsset: 'assets/icons/email.svg',
             label: 'Adresse e-mail',
             value: 'À renseigner',
           ),
-          Divider(height: 24, color: AppTheme.border(context)),
+          Divider(height: 24, color: _black.withOpacity(0.08)),
           _InfoRow(
             iconAsset: 'assets/icons/phone.svg',
             label: 'Téléphone',
@@ -325,6 +299,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // Élément de menu (carte blanche avec icône dans un cercle orange)
   Widget _buildMenuItem(
     BuildContext context, {
     required String iconAsset,
@@ -332,41 +307,34 @@ class ProfileScreen extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Material(
-      color: AppTheme.cardColor(context),
-      borderRadius: BorderRadius.circular(14),
+      color: _white,
+      borderRadius: BorderRadius.circular(20),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(20),
         child: Container(
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppTheme.border(context)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.02),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: _black.withOpacity(0.08),
+              width: 1.0,
+            ),
           ),
           child: Row(
             children: [
-              // SVG dans un carré bleu clair
+              // Icône dans un cercle orange
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(
-                  color: AppTheme.primarySoftColor(context),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: AppTheme.primary.withOpacity(0.15),
-                  ),
+                decoration: const BoxDecoration(
+                  color: _orange,
+                  shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.all(10),
                 child: _svg(
                   asset: iconAsset,
-                  color: AppTheme.primaryDark,
+                  color: _black,
                   size: 20,
                 ),
               ),
@@ -374,8 +342,10 @@ class ProfileScreen extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: TextStyle(
-                    color: AppTheme.textDark(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: _black,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
@@ -383,7 +353,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               _svg(
                 asset: 'assets/icons/chevron_right.svg',
-                color: AppTheme.textMuted(context),
+                color: _black,
                 size: 18,
               ),
             ],
@@ -393,10 +363,11 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // Bouton de déconnexion (fond noir, texte/icône blancs)
   Widget _buildLogoutButton(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: () {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -407,32 +378,32 @@ class ProfileScreen extends StatelessWidget {
             ),
           );
         },
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 15),
           decoration: BoxDecoration(
-            color: AppTheme.cardColor(context),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(
-              color: Colors.red.shade200,
-              width: 1.2,
-            ),
+            color: _black,
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _svg(
                 asset: 'assets/icons/logout.svg',
-                color: Colors.red.shade700,
+                color: _white,
                 size: 20,
               ),
               const SizedBox(width: 10),
-              Text(
-                'Se déconnecter',
-                style: TextStyle(
-                  color: Colors.red.shade700,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
+              const Flexible(
+                child: Text(
+                  'Se déconnecter',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: _white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -443,10 +414,7 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
-// ═════════════════════════════════════════════════
-// 📋 LIGNE D'INFORMATION
-// ═════════════════════════════════════════════════
-
+// Ligne d'information (icône dans un cercle orange)
 class _InfoRow extends StatelessWidget {
   final String iconAsset;
   final String label;
@@ -462,22 +430,19 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        // SVG dans un petit carré bleu clair
+        // Icône dans un petit cercle orange
         Container(
           width: 40,
           height: 40,
-          decoration: BoxDecoration(
-            color: AppTheme.primarySoftColor(context),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: AppTheme.primary.withOpacity(0.15),
-            ),
+          decoration: const BoxDecoration(
+            color: Color(0xFFE67E22),
+            shape: BoxShape.circle,
           ),
           padding: const EdgeInsets.all(10),
           child: SvgPicture.asset(
             iconAsset,
             colorFilter: const ColorFilter.mode(
-              AppTheme.primaryDark,
+              Color(0xFF000000),
               BlendMode.srcIn,
             ),
           ),
@@ -489,8 +454,10 @@ class _InfoRow extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: TextStyle(
-                  color: AppTheme.textMuted(context),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Color(0xFF000000),
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
                 ),
@@ -498,8 +465,10 @@ class _InfoRow extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 value,
-                style: TextStyle(
-                  color: AppTheme.textDark(context),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Color(0xFF000000),
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),

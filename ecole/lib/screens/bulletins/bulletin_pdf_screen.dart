@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pdfrx/pdfrx.dart';
-import 'package:ecole_eden/core/theme/app_theme.dart';
 
 class BulletinPdfScreen extends StatelessWidget {
   final Uint8List pdfBytes;
@@ -15,13 +14,12 @@ class BulletinPdfScreen extends StatelessWidget {
     required this.title,
   });
 
-  // ═════════════════════════════════════════════
-  // 🎨 COULEURS DE MARQUE — BLEU
-  // ═════════════════════════════════════════════
-  static const Color primary = Color(0xFF2563EB);
-  static const Color primaryDark = Color(0xFF1D4ED8);
+  // Palette stricte : Orange, Blanc, Noir
+  static const Color _orange = Color(0xFFE67E22);
+  static const Color _black = Color(0xFF000000);
+  static const Color _white = Color(0xFFFFFFFF);
 
-  /// Helper SVG teinté
+  // Helper SVG teinté
   Widget _svg({
     required String asset,
     required Color color,
@@ -37,77 +35,54 @@ class BulletinPdfScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ═══════════════════════════════════════════
-    // 🎨 COULEURS DYNAMIQUES (light / dark)
-    // ═══════════════════════════════════════════
-    final textDark = AppTheme.textDark(context);
-    final textMuted = AppTheme.textMuted(context);
-    final background = Theme.of(context).scaffoldBackgroundColor;
-    final cardColor = AppTheme.cardColor(context);
-    final primarySoft = AppTheme.primarySoftColor(context);
-    final appBarColor =
-        Theme.of(context).appBarTheme.backgroundColor ?? cardColor;
-
     return Scaffold(
-      backgroundColor: background,
+      // Fond orange vif
+      backgroundColor: _orange,
 
+      // AppBar blanche avec coins arrondis en bas
       appBar: AppBar(
-        backgroundColor: appBarColor,
+        backgroundColor: _white,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleSpacing: 8,
-
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        ),
         leading: IconButton(
           tooltip: 'Retour',
           onPressed: () => Navigator.pop(context),
           icon: _svg(
             asset: 'assets/icons/arrow_left.svg',
-            color: textDark,
+            color: _black,
             size: 22,
           ),
         ),
-
         title: Row(
           children: [
-            // ── Logo dégradé bleu ──
+            // Logo circulaire noir
             Container(
               width: 38,
               height: 38,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [primary, primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: [
-                  BoxShadow(
-                    color: primary.withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+              decoration: const BoxDecoration(
+                color: _black,
+                shape: BoxShape.circle,
               ),
               padding: const EdgeInsets.all(9),
-              child: SvgPicture.asset(
-                'assets/icons/file-text.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.white,
-                  BlendMode.srcIn,
-                ),
+              child: _svg(
+                asset: 'assets/icons/file-text.svg',
+                color: _white,
+                size: 20,
               ),
             ),
-
             const SizedBox(width: 12),
-
             Expanded(
               child: Text(
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: textDark,
+                style: const TextStyle(
+                  color: _black,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   letterSpacing: -0.3,
@@ -118,83 +93,59 @@ class BulletinPdfScreen extends StatelessWidget {
         ),
       ),
 
+      // Lecteur PDF (logique inchangée)
       body: PdfViewer.data(
         pdfBytes,
         sourceName: '$title.pdf',
         params: PdfViewerParams(
-          backgroundColor: background,
+          backgroundColor: _orange,
 
-          loadingBannerBuilder: (
-            context,
-            bytesDownloaded,
-            totalBytes,
-          ) {
+          // Écran de chargement
+          loadingBannerBuilder: (context, bytesDownloaded, totalBytes) {
             return Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Double cercle bleu + SVG fichier
+                  // Icône dans un cercle noir
                   Container(
                     width: 110,
                     height: 110,
-                    decoration: BoxDecoration(
-                      color: primarySoft,
+                    decoration: const BoxDecoration(
+                      color: _black,
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
-                    child: Container(
-                      width: 78,
-                      height: 78,
-                      decoration: BoxDecoration(
-                        color: cardColor,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: primary.withOpacity(0.2),
-                            blurRadius: 14,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                      padding: const EdgeInsets.all(20),
-                      child: _svg(
-                        asset: 'assets/icons/file-text.svg',
-                        color: primaryDark,
-                        size: 38,
-                      ),
+                    child: _svg(
+                      asset: 'assets/icons/file-text.svg',
+                      color: _white,
+                      size: 48,
                     ),
                   ),
-
                   const SizedBox(height: 24),
-
-                  // Spinner bleu
+                  // Spinner blanc
                   const SizedBox(
                     width: 28,
                     height: 28,
                     child: CircularProgressIndicator(
                       strokeWidth: 2.5,
-                      color: primary,
+                      color: _white,
                     ),
                   ),
-
                   const SizedBox(height: 18),
-
-                  Text(
+                  const Text(
                     'Chargement du bulletin PDF...',
                     style: TextStyle(
-                      color: textDark,
+                      color: _white,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.2,
                     ),
                   ),
-
                   const SizedBox(height: 6),
-
-                  Text(
+                  const Text(
                     'Le document sera bientôt affiché.',
                     style: TextStyle(
-                      color: textMuted,
+                      color: _white,
                       fontSize: 12.5,
                       fontWeight: FontWeight.w500,
                     ),
@@ -204,54 +155,46 @@ class BulletinPdfScreen extends StatelessWidget {
             );
           },
 
-          errorBannerBuilder: (
-            context,
-            error,
-            stackTrace,
-            documentRef,
-          ) {
+          // Écran d'erreur
+          errorBannerBuilder: (context, error, stackTrace, documentRef) {
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Cercle rouge clair + SVG file-x
+                    // Icône dans un cercle noir
                     Container(
                       width: 96,
                       height: 96,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFFEF2F2),
+                        color: _black,
                         shape: BoxShape.circle,
                       ),
                       alignment: Alignment.center,
                       child: _svg(
                         asset: 'assets/icons/file-x.svg',
-                        color: Colors.red.shade700,
+                        color: _white,
                         size: 42,
                       ),
                     ),
-
                     const SizedBox(height: 22),
-
-                    Text(
+                    const Text(
                       'Impossible d’afficher le bulletin',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: textDark,
+                        color: _white,
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                         letterSpacing: -0.3,
                       ),
                     ),
-
                     const SizedBox(height: 10),
-
                     Text(
                       '$error',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: textMuted,
+                      style: const TextStyle(
+                        color: _white,
                         fontSize: 13.5,
                         height: 1.5,
                         fontWeight: FontWeight.w500,

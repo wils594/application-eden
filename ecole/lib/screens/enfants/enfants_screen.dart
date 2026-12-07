@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:ecole_eden/core/theme/app_theme.dart';
 import '../../services/api_service.dart';
 
 class EnfantsScreen extends StatefulWidget {
@@ -15,21 +14,10 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
   bool isLoading = true;
   String? erreur;
 
-  // ═════════════════════════════════════════════
-  // 🎨 COULEURS DE MARQUE — BLEU
-  // ═════════════════════════════════════════════
-  static const Color primaryColor = Color(0xFF2563EB);
-  static const Color primaryDark = Color(0xFF1D4ED8);
-
-  /// Palette d'avatars (bleu en premier)
-  static const List<List<Color>> _avatarPalette = [
-    [Color(0xFF2563EB), Color(0xFF1D4ED8)], // Bleu
-    [Color(0xFF7C3AED), Color(0xFF5B21B6)], // Violet
-    [Color(0xFFDC2626), Color(0xFFB91C1C)], // Rouge
-    [Color(0xFF16A34A), Color(0xFF15803D)], // Vert
-    [Color(0xFFDB2777), Color(0xFFBE185D)], // Rose
-    [Color(0xFF0891B2), Color(0xFF0E7490)], // Cyan
-  ];
+  // Palette stricte : Orange, Blanc, Noir
+  static const Color _orange = Color(0xFFE67E22);
+  static const Color _black = Color(0xFF000000);
+  static const Color _white = Color(0xFFFFFFFF);
 
   @override
   void initState() {
@@ -37,6 +25,7 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
     chargerEnfants();
   }
 
+  // LOGIQUE API INCHANGÉE
   Future<void> chargerEnfants() async {
     try {
       final response = await ApiService.get('/enfants');
@@ -61,7 +50,7 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
     }
   }
 
-  /// Helper : SVG teinté
+  // Helper : SVG teinté
   Widget _svg({
     required String asset,
     required Color color,
@@ -75,7 +64,7 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
     );
   }
 
-  /// Détecte le genre de l'enfant à partir des champs renvoyés par l'API.
+  // Détecte le genre de l'enfant (logique inchangée)
   String _detecterGenre(Map<String, dynamic> enfant) {
     final valeur = (
       enfant['gender'] ??
@@ -98,78 +87,56 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // ═══════════════════════════════════════════
-    // 🎨 COULEURS DYNAMIQUES (light / dark)
-    // ═══════════════════════════════════════════
-    final textDark = AppTheme.textDark(context);
-    final textMuted = AppTheme.textMuted(context);
-    final background = Theme.of(context).scaffoldBackgroundColor;
-    final cardColor = AppTheme.cardColor(context);
-    final border = AppTheme.border(context);
-    final primarySoft = AppTheme.primarySoftColor(context);
-    final appBarColor =
-        Theme.of(context).appBarTheme.backgroundColor ?? cardColor;
-
     return Scaffold(
-      backgroundColor: background,
+      // Fond orange vif comme l'écran central de référence
+      backgroundColor: _orange,
 
+      // AppBar blanche avec coins arrondis en bas
       appBar: AppBar(
-        backgroundColor: appBarColor,
+        backgroundColor: _white,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleSpacing: 20,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        ),
         title: Row(
           children: [
-            // ── Logo dégradé bleu ──
+            // Logo circulaire noir
             Container(
               width: 42,
               height: 42,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [primaryColor, primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: primaryColor.withOpacity(0.35),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+              decoration: const BoxDecoration(
+                color: _black,
+                shape: BoxShape.circle,
               ),
               padding: const EdgeInsets.all(10),
-              child: SvgPicture.asset(
-                'assets/icons/school.svg',
-                colorFilter: const ColorFilter.mode(
-                  Colors.white,
-                  BlendMode.srcIn,
-                ),
+              child: _svg(
+                asset: 'assets/icons/school.svg',
+                color: _white,
+                size: 22,
               ),
             ),
-
             const SizedBox(width: 12),
-
-            Column(
+            const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   'Mes enfants',
                   style: TextStyle(
-                    color: textDark,
+                    color: _black,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -0.3,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   'Suivez leur parcours scolaire',
                   style: TextStyle(
-                    color: textMuted,
+                    color: _black,
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
@@ -187,33 +154,27 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildWelcomeCard(),
-
               const SizedBox(height: 28),
-
-              Text(
+              const Text(
                 'Liste de mes enfants',
                 style: TextStyle(
-                  color: textDark,
+                  color: _white,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   letterSpacing: -0.3,
                 ),
               ),
-
               const SizedBox(height: 8),
-
-              Text(
+              const Text(
                 'Retrouvez ici les informations scolaires de vos enfants.',
                 style: TextStyle(
-                  color: textMuted,
+                  color: _white,
                   fontSize: 14,
                   height: 1.5,
                   fontWeight: FontWeight.w500,
                 ),
               ),
-
               const SizedBox(height: 24),
-
               _buildChildrenList(context),
             ],
           ),
@@ -222,73 +183,54 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 🎨 Carte bienvenue (dégradé bleu)
-  // ═════════════════════════════════════════════
+  // Carte de bienvenue : Blanche avec une zone orange
   Widget _buildWelcomeCard() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [primaryColor, primaryDark],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: primaryColor.withOpacity(0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(32),
       ),
-      child: Row(
+      child: Column(
         children: [
+          // Zone supérieure orange avec icône
           Container(
-            width: 58,
-            height: 58,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.22),
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Colors.white.withOpacity(0.35),
-                width: 1.5,
+            height: 100,
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              color: _orange,
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(32),
               ),
             ),
-            padding: const EdgeInsets.all(15),
-            child: SvgPicture.asset(
-              'assets/icons/family.svg',
-              colorFilter: const ColorFilter.mode(
-                Colors.white,
-                BlendMode.srcIn,
+            child: Center(
+              child: _svg(
+                asset: 'assets/icons/family.svg',
+                color: _white,
+                size: 44,
               ),
             ),
           ),
-
-          const SizedBox(width: 16),
-
-          const Expanded(
-            child: Column(
+          // Zone inférieure blanche avec texte
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'La réussite de vos enfants',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: _black,
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
                     letterSpacing: -0.3,
                   ),
                 ),
-
                 SizedBox(height: 8),
-
                 Text(
                   'Consultez leurs classes, leurs informations et leurs résultats scolaires depuis votre espace parent.',
                   style: TextStyle(
-                    color: Colors.white70,
+                    color: _black,
                     fontSize: 13,
                     height: 1.5,
                   ),
@@ -301,121 +243,74 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 🎨 État vide
-  // ═════════════════════════════════════════════
+  // État vide : Carte blanche avec icône dans un cercle orange
   Widget _buildEmptyState() {
-    final textDark = AppTheme.textDark(context);
-    final textMuted = AppTheme.textMuted(context);
-    final cardColor = AppTheme.cardColor(context);
-    final border = AppTheme.border(context);
-    final primarySoft = AppTheme.primarySoftColor(context);
-
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 24,
-        vertical: 35,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 35),
       decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         children: [
           Container(
-            width: 96,
-            height: 96,
-            decoration: BoxDecoration(
-              color: primarySoft,
+            width: 80,
+            height: 80,
+            decoration: const BoxDecoration(
+              color: _orange,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: Container(
-              width: 68,
-              height: 68,
-              decoration: BoxDecoration(
-                color: cardColor,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: primaryColor.withOpacity(0.2),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.all(18),
-              child: _svg(
-                asset: 'assets/icons/users.svg',
-                color: primaryDark,
-                size: 32,
-              ),
+            child: _svg(
+              asset: 'assets/icons/users.svg',
+              color: _black,
+              size: 34,
             ),
           ),
-
           const SizedBox(height: 22),
-
-          Text(
+          const Text(
             'Aucun enfant affiché',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: textDark,
+              color: _black,
               fontSize: 18,
               fontWeight: FontWeight.bold,
               letterSpacing: -0.3,
             ),
           ),
-
           const SizedBox(height: 10),
-
-          Text(
+          const Text(
             'Les enfants associés à votre compte apparaîtront ici dès que l’administration aura enregistré leur dossier.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: textMuted,
+              color: _black,
               fontSize: 14,
               height: 1.6,
               fontWeight: FontWeight.w500,
             ),
           ),
-
           const SizedBox(height: 20),
-
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 14,
-              vertical: 10,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
-              color: primarySoft,
+              color: _black,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: primaryColor.withOpacity(0.3),
-              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 _svg(
                   asset: 'assets/icons/info.svg',
-                  color: primaryDark,
+                  color: _white,
                   size: 16,
                 ),
                 const SizedBox(width: 8),
-                Flexible(
+                const Flexible(
                   child: Text(
                     'Données à charger depuis l’API',
                     style: TextStyle(
-                      color: primaryDark,
+                      color: _white,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -429,34 +324,26 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 📋 Liste des enfants
-  // ═════════════════════════════════════════════
+  // Liste des enfants
   Widget _buildChildrenList(BuildContext context) {
-    final textDark = AppTheme.textDark(context);
-    final cardColor = AppTheme.cardColor(context);
-    final border = AppTheme.border(context);
-    final textMuted = AppTheme.textMuted(context);
-
-    // ── Chargement ──
+    // Chargement
     if (isLoading) {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(30),
-          child: CircularProgressIndicator(color: primaryColor),
+          child: CircularProgressIndicator(color: _white),
         ),
       );
     }
 
-    // ── Erreur ──
+    // Erreur
     if (erreur != null) {
       return Center(
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: cardColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: border),
+            color: _white,
+            borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
             children: [
@@ -464,13 +351,13 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
                 width: 80,
                 height: 80,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFFEF2F2),
+                  color: _black,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
                 child: _svg(
                   asset: 'assets/icons/cloud-off.svg',
-                  color: Colors.red.shade700,
+                  color: _white,
                   size: 34,
                 ),
               ),
@@ -478,14 +365,14 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
               Text(
                 erreur!,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: textDark,
+                style: const TextStyle(
+                  color: _black,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
               ),
               const SizedBox(height: 18),
-              // Bouton Réessayer bleu
+              // Bouton Réessayer noir
               GestureDetector(
                 onTap: () {
                   setState(() {
@@ -500,29 +387,22 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
                     vertical: 11,
                   ),
                   decoration: BoxDecoration(
-                    color: primaryColor,
+                    color: _black,
                     borderRadius: BorderRadius.circular(10),
-                    boxShadow: [
-                      BoxShadow(
-                        color: primaryColor.withOpacity(0.3),
-                        blurRadius: 12,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _svg(
                         asset: 'assets/icons/refresh.svg',
-                        color: Colors.white,
+                        color: _white,
                         size: 15,
                       ),
                       const SizedBox(width: 8),
                       const Text(
                         'Réessayer',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: _white,
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
                         ),
@@ -537,12 +417,12 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
       );
     }
 
-    // ── Aucun enfant ──
+    // Aucun enfant
     if (enfants.isEmpty) {
       return _buildEmptyState();
     }
 
-    // ── Liste des enfants ──
+    // Liste des enfants
     return Column(
       children: List.generate(enfants.length, (index) {
         final enfant = enfants[index];
@@ -553,96 +433,70 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
         final matricule = enfant['matricule']?.toString() ?? 'Non renseigné';
 
         final genre = _detecterGenre(enfant);
-        final avatarColors = _avatarPalette[index % _avatarPalette.length];
 
-        return _FadeSlideIn(
-          delay: index * 80,
-          child: _buildChildCard(
-            context: context,
-            nomComplet: nomComplet,
-            classe: classe,
-            matricule: matricule,
-            avatarColors: avatarColors,
-            avatarAsset: genre == 'fille'
-                ? 'assets/icons/girl.svg'
-                : 'assets/icons/boy.svg',
-          ),
+        return _buildChildCard(
+          context: context,
+          nomComplet: nomComplet,
+          classe: classe,
+          matricule: matricule,
+          avatarAsset: genre == 'fille'
+              ? 'assets/icons/girl.svg'
+              : 'assets/icons/boy.svg',
         );
       }),
     );
   }
 
-  // ═════════════════════════════════════════════
-  // 👶 Carte enfant
-  // ═════════════════════════════════════════════
+  // Carte enfant style "portrait de l'image"
   Widget _buildChildCard({
     required BuildContext context,
     required String nomComplet,
     required String classe,
     required String matricule,
-    required List<Color> avatarColors,
     required String avatarAsset,
   }) {
-    final textDark = AppTheme.textDark(context);
-    final textMuted = AppTheme.textMuted(context);
-    final cardColor = AppTheme.cardColor(context);
-    final border = AppTheme.border(context);
-    final primarySoft = AppTheme.primarySoftColor(context);
-
-    return _PressableCard(
-      accentColor: avatarColors[0],
-      cardColor: cardColor,
-      borderColor: border,
-      onTap: () {
-        // Action silencieuse pour l'instant
-      },
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      decoration: BoxDecoration(
+        color: _white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: _black.withOpacity(0.08),
+          width: 1.0,
+        ),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            // ── Avatar (avec bordure + ombre colorée) ──
+            // Avatar dans une forme organique (cercle orange avec bordure noire)
             Container(
               width: 64,
               height: 64,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: avatarColors,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+              decoration: const BoxDecoration(
+                color: _orange,
                 shape: BoxShape.circle,
-                border: Border.all(color: cardColor, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                    color: avatarColors[0].withOpacity(0.35),
-                    blurRadius: 12,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
               ),
               padding: const EdgeInsets.all(14),
               child: SvgPicture.asset(
                 avatarAsset,
                 colorFilter: const ColorFilter.mode(
-                  Colors.white,
+                  _black,
                   BlendMode.srcIn,
                 ),
               ),
             ),
-
             const SizedBox(width: 16),
-
-            // ── Infos ──
+            // Infos
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // Nom
                   Text(
                     nomComplet.isEmpty ? 'Nom non renseigné' : nomComplet,
-                    style: TextStyle(
-                      color: textDark,
+                    style: const TextStyle(
+                      color: _black,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       letterSpacing: -0.2,
@@ -650,48 +504,41 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-
                   const SizedBox(height: 8),
-
-                  // Badge classe (bleu)
+                  // Badge classe noir
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 9,
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: primarySoft,
+                      color: _black,
                       borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: primaryColor.withOpacity(0.3),
-                      ),
                     ),
                     child: Text(
                       classe,
                       style: const TextStyle(
-                        color: primaryDark,
+                        color: _white,
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 8),
-
-                  // Matricule avec icône
+                  // Matricule
                   Row(
                     children: [
                       _svg(
                         asset: 'assets/icons/badge.svg',
-                        color: textMuted,
+                        color: _black,
                         size: 13,
                       ),
                       const SizedBox(width: 5),
                       Expanded(
                         child: Text(
                           matricule,
-                          style: TextStyle(
-                            color: textMuted,
+                          style: const TextStyle(
+                            color: _black,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
@@ -704,154 +551,16 @@ class _EnfantsScreenState extends State<EnfantsScreen> {
                 ],
               ),
             ),
-
             const SizedBox(width: 8),
-
-            // ── Chevron ──
+            // Chevron
             _svg(
               asset: 'assets/icons/chevron_right.svg',
-              color: textMuted,
+              color: _black,
               size: 20,
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════
-// 🎨 CARTE PRESSABLE (hover + press)
-// ═════════════════════════════════════════════════
-
-class _PressableCard extends StatefulWidget {
-  final Widget child;
-  final Color accentColor;
-  final Color cardColor;
-  final Color borderColor;
-  final VoidCallback onTap;
-
-  const _PressableCard({
-    required this.child,
-    required this.accentColor,
-    required this.cardColor,
-    required this.borderColor,
-    required this.onTap,
-  });
-
-  @override
-  State<_PressableCard> createState() => _PressableCardState();
-}
-
-class _PressableCardState extends State<_PressableCard> {
-  bool _isHovered = false;
-  bool _isPressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final active = _isHovered || _isPressed;
-
-    return MouseRegion(
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTapDown: (_) => setState(() => _isPressed = true),
-        onTapUp: (_) => setState(() => _isPressed = false),
-        onTapCancel: () => setState(() => _isPressed = false),
-        onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _isPressed ? 0.98 : (_isHovered ? 1.015 : 1.0),
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOutCubic,
-            margin: const EdgeInsets.only(bottom: 14),
-            decoration: BoxDecoration(
-              color: active
-                  ? Color.lerp(widget.cardColor, widget.accentColor, 0.05)
-                  : widget.cardColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: active
-                    ? widget.accentColor.withOpacity(0.5)
-                    : widget.borderColor,
-                width: active ? 1.5 : 1.0,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: widget.accentColor
-                      .withOpacity(active ? 0.2 : 0.08),
-                  blurRadius: active ? 20 : 12,
-                  offset: Offset(0, active ? 8 : 4),
-                ),
-              ],
-            ),
-            child: widget.child,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ═════════════════════════════════════════════════
-// ✨ APPARITION EN CASCADE
-// ═════════════════════════════════════════════════
-
-class _FadeSlideIn extends StatefulWidget {
-  final Widget child;
-  final int delay;
-
-  const _FadeSlideIn({
-    required this.child,
-    this.delay = 0,
-  });
-
-  @override
-  State<_FadeSlideIn> createState() => _FadeSlideInState();
-}
-
-class _FadeSlideInState extends State<_FadeSlideIn>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _opacity;
-  late Animation<Offset> _slide;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 500),
-    );
-
-    _opacity = CurvedAnimation(parent: _controller, curve: Curves.easeOut);
-
-    _slide = Tween<Offset>(
-      begin: const Offset(0, 0.15),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
-
-    Future.delayed(Duration(milliseconds: widget.delay), () {
-      if (mounted) _controller.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _opacity,
-      child: SlideTransition(position: _slide, child: widget.child),
     );
   }
 }

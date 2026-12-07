@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../services/api_service.dart';
-import '../../core/theme/app_theme.dart'; // ✅ import corrigé
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -14,34 +13,28 @@ class ChatScreen extends StatefulWidget {
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  // ═════════════════════════════════════════════
-  // 🎨 COULEURS DE MARQUE (identiques Light/Dark)
-  // ═════════════════════════════════════════════
-  static const Color primary = AppTheme.primary;
-  static const Color primaryDark = AppTheme.primaryDark;
+  static const Color _orange = Color(0xFFE67E22);
+  static const Color _black = Color(0xFF000000);
+  static const Color _white = Color(0xFFFFFFFF);
 
-  final TextEditingController _messageController =
-      TextEditingController();
-
+  final TextEditingController _messageController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  final FocusNode _inputFocusNode = FocusNode();
 
   List<Map<String, dynamic>> _messages = [];
-
   bool _loading = true;
   bool _sending = false;
   bool _isRefreshing = false;
-
   String? _error;
-
   Timer? _refreshTimer;
 
   @override
   void initState() {
     super.initState();
-
     _loadMessages();
-
-    // Vérifie automatiquement les nouveaux messages.
+    _inputFocusNode.addListener(() {
+      if (mounted) setState(() {});
+    });
     _refreshTimer = Timer.periodic(
       const Duration(seconds: 4),
       (_) {
@@ -57,21 +50,17 @@ class _ChatScreenState extends State<ChatScreen> {
     _refreshTimer?.cancel();
     _messageController.dispose();
     _scrollController.dispose();
+    _inputFocusNode.dispose();
     super.dispose();
   }
 
-  Future<void> _loadMessages({
-    bool showLoading = true,
-  }) async {
+  Future<void> _loadMessages({bool showLoading = true}) async {
     if (_isRefreshing) return;
-
     _isRefreshing = true;
 
     if (mounted) {
       setState(() {
-        if (showLoading) {
-          _loading = true;
-        }
+        if (showLoading) _loading = true;
         _error = null;
       });
     }
@@ -79,27 +68,21 @@ class _ChatScreenState extends State<ChatScreen> {
     try {
       final result = await ApiService.get('/chat');
       final rawMessages = result['messages'];
-
       final messages = rawMessages is List
           ? rawMessages
               .whereType<Map>()
-              .map(
-                (message) => Map<String, dynamic>.from(message),
-              )
+              .map((m) => Map<String, dynamic>.from(m))
               .toList()
           : <Map<String, dynamic>>[];
 
       if (!mounted) return;
-
       setState(() {
         _messages = messages;
         _loading = false;
       });
-
       _scrollToBottom();
     } catch (e) {
       if (!mounted) return;
-
       setState(() {
         _loading = false;
         _error = e.toString().replaceFirst('Exception: ', '');
@@ -111,20 +94,14 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Future<void> _sendMessage() async {
     final body = _messageController.text.trim();
-
     if (body.isEmpty || _sending) return;
 
-    // Identifiant temporaire pour retrouver le message en cas d'erreur.
     final temporaryId = Object();
-
     final temporaryMessage = <String, dynamic>{
       '_temporaryId': temporaryId,
       'body': body,
       'created_at': DateTime.now().toIso8601String(),
-      'sender': {
-        'role': 'parent',
-        'name': 'Vous',
-      },
+      'sender': {'role': 'parent', 'name': 'Vous'},
     };
 
     setState(() {
@@ -137,34 +114,19 @@ class _ChatScreenState extends State<ChatScreen> {
     _scrollToBottom();
 
     try {
-      // Enregistre le message sur Laravel.
-      await ApiService.postAuthenticated('/chat', {
-        'body': body,
-      });
-
+      await ApiService.postAuthenticated('/chat', {'body': body});
       if (!mounted) return;
-
-      // Récupère les messages officiels du serveur.
       await _loadMessages(showLoading: false);
     } catch (e) {
       if (!mounted) return;
-
       setState(() {
-        _messages.removeWhere(
-          (message) => message['_temporaryId'] == temporaryId,
-        );
-
+        _messages
+            .removeWhere((m) => m['_temporaryId'] == temporaryId);
         _error = e.toString().replaceFirst('Exception: ', '');
       });
-
-      // Restaure le texte pour permettre une nouvelle tentative.
       _messageController.text = body;
     } finally {
-      if (mounted) {
-        setState(() {
-          _sending = false;
-        });
-      }
+      if (mounted) setState(() => _sending = false);
     }
   }
 
@@ -189,67 +151,67 @@ class _ChatScreenState extends State<ChatScreen> {
       asset,
       width: size,
       height: size,
-      colorFilter: ColorFilter.mode(
-        color,
-        BlendMode.srcIn,
-      ),
+      colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    // ✅ Détecte si le clavier est ouvert
+    final keyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
+
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: _orange,
+      resizeToAvoidBottomInset: true,
       appBar: AppBar(
+        backgroundColor: _white,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleSpacing: 20,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
+        ),
         title: Row(
           children: [
             Container(
               width: 42,
               height: 42,
               padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppTheme.primary, AppTheme.primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primary.withOpacity(0.3),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+              decoration: const BoxDecoration(
+                color: _black,
+                shape: BoxShape.circle,
               ),
               child: _svg(
                 asset: 'assets/icons/chat.svg',
-                color: Colors.white,
+                color: _white,
+                size: 22,
               ),
             ),
             const SizedBox(width: 12),
-            Expanded(
+            const Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     'Messages',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: AppTheme.textDark(context),
+                      color: _black,
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
                       letterSpacing: -0.3,
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
-                    'Échangez avec l\u2019administration',
+                    'Échangez avec l’administration',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: AppTheme.textMuted(context),
+                      color: _black,
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
                     ),
@@ -268,24 +230,28 @@ class _ChatScreenState extends State<ChatScreen> {
                       height: 20,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.2,
-                        color: AppTheme.primary,
+                        color: _orange,
                       ),
                     )
                   : _svg(
                       asset: 'assets/icons/refresh.svg',
-                      color: AppTheme.primary,
+                      color: _black,
                       size: 22,
                     ),
             ),
           ],
         ),
       ),
+      // ✅ CORPS ANTI-OVERFLOW : plus de Column fixe, tout s'adapte
       body: SafeArea(
         child: Column(
           children: [
-            _buildPrivacyCard(),
-            if (_error != null) _buildError(),
-            Expanded(child: _buildMessages()),
+            // Cache la carte de confidentialité quand le clavier est ouvert
+            if (!keyboardOpen) _buildPrivacyCard(),
+            if (_error != null && !keyboardOpen) _buildError(),
+            Expanded(
+              child: _buildMessages(),
+            ),
             _buildMessageInput(),
           ],
         ),
@@ -295,69 +261,53 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget _buildPrivacyCard() {
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 6),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.primarySoftColor(context),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: AppTheme.isDark(context)
-              ? AppTheme.primary.withOpacity(0.35)
-              : const Color(0xFFBFDBFE), // ← Bleu clair (light)
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppTheme.primary.withOpacity(0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        color: _white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _black.withOpacity(0.08), width: 1.5),
       ),
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: AppTheme.cardColor(context),
-              borderRadius: BorderRadius.circular(11),
-              boxShadow: [
-                BoxShadow(
-                  color: AppTheme.primary.withOpacity(0.1),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
+            width: 36,
+            height: 36,
+            decoration: const BoxDecoration(
+              color: _orange,
+              shape: BoxShape.circle,
             ),
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(9),
             child: _svg(
               asset: 'assets/icons/lock.svg',
-              color: AppTheme.primaryDark,
-              size: 20,
+              color: _black,
+              size: 18,
             ),
           ),
-          const SizedBox(width: 12),
-          Expanded(
+          const SizedBox(width: 10),
+          const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   'Conversation privée',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppTheme.textDark(context),
+                    color: _black,
                     fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                    letterSpacing: -0.2,
+                    fontSize: 13,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: 2),
                 Text(
-                  'Vos messages sont destinés à '
-                  'l\u2019administration de l\u2019école.',
+                  'Vos messages sont destinés à l’administration.',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: AppTheme.textMuted(context),
-                    fontSize: 12,
-                    height: 1.4,
+                    color: _black,
+                    fontSize: 11,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -372,29 +322,38 @@ class _ChatScreenState extends State<ChatScreen> {
   Widget _buildError() {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: _white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: const Color(0xFFFECACA),
-        ),
+        border: Border.all(color: _black.withOpacity(0.1)),
       ),
       child: Row(
         children: [
-          _svg(
-            asset: 'assets/icons/alert-circle.svg',
-            color: const Color(0xFFDC2626),
-            size: 18,
+          Container(
+            width: 28,
+            height: 28,
+            decoration: const BoxDecoration(
+              color: _black,
+              shape: BoxShape.circle,
+            ),
+            padding: const EdgeInsets.all(7),
+            child: _svg(
+              asset: 'assets/icons/alert-circle.svg',
+              color: _white,
+              size: 14,
+            ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           Expanded(
             child: Text(
               _error!,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color(0xFFB91C1C),
-                fontSize: 12.5,
+                color: _black,
+                fontSize: 12,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -402,18 +361,19 @@ class _ChatScreenState extends State<ChatScreen> {
           TextButton(
             onPressed: () => _loadMessages(),
             style: TextButton.styleFrom(
-              foregroundColor: AppTheme.primaryDark,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-              ),
+              foregroundColor: _black,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: const Text(
               'Réessayer',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 12.5,
+                fontSize: 12,
                 fontWeight: FontWeight.bold,
+                color: _black,
               ),
             ),
           ),
@@ -433,14 +393,16 @@ class _ChatScreenState extends State<ChatScreen> {
               height: 32,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
-                color: AppTheme.primary,
+                color: _white,
               ),
             ),
             const SizedBox(height: 16),
-            Text(
+            const Text(
               'Chargement de la conversation...',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: AppTheme.textMuted(context),
+                color: _white,
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
               ),
@@ -458,55 +420,37 @@ class _ChatScreenState extends State<ChatScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 110,
-                height: 110,
-                decoration: BoxDecoration(
-                  color: AppTheme.primarySoftColor(context),
+                width: 100,
+                height: 100,
+                decoration: const BoxDecoration(
+                  color: _black,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: Container(
-                  width: 78,
-                  height: 78,
-                  decoration: BoxDecoration(
-                    color: AppTheme.cardColor(context),
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppTheme.primary.withOpacity(0.18),
-                        blurRadius: 14,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  padding: const EdgeInsets.all(20),
-                  child: _svg(
-                    asset: 'assets/icons/chat.svg',
-                    color: AppTheme.primaryDark,
-                    size: 38,
-                  ),
+                child: _svg(
+                  asset: 'assets/icons/chat.svg',
+                  color: _white,
+                  size: 44,
                 ),
               ),
-              const SizedBox(height: 24),
-              Text(
+              const SizedBox(height: 20),
+              const Text(
                 'Aucun message pour le moment',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppTheme.textDark(context),
-                  fontSize: 18,
+                  color: _white,
+                  fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: -0.3,
                 ),
               ),
-              const SizedBox(height: 10),
-              Text(
-                'Écrivez à l\u2019administration pour démarrer '
-                'votre conversation.',
+              const SizedBox(height: 8),
+              const Text(
+                'Écrivez à l’administration pour démarrer la conversation.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppTheme.textMuted(context),
-                  fontSize: 14,
-                  height: 1.6,
+                  color: _white,
+                  fontSize: 13,
+                  height: 1.5,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -517,41 +461,28 @@ class _ChatScreenState extends State<ChatScreen> {
     }
 
     return RefreshIndicator(
-      color: AppTheme.primary,
+      color: _white,
       onRefresh: () => _loadMessages(),
       child: ListView.builder(
         controller: _scrollController,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         itemCount: _messages.length,
         itemBuilder: (context, index) {
           final message = _messages[index];
           final sender = message['sender'];
-
-          final role = sender is Map
-              ? sender['role']?.toString()
-              : null;
-
+          final role = sender is Map ? sender['role']?.toString() : null;
           final isParent = role == 'parent';
           final body = message['body']?.toString() ?? '';
-
-          final createdAt = message['created_at'];
-          final dateText = _formaterHeure(createdAt);
-
-          final senderName = sender is Map
-              ? sender['name']?.toString() ?? ''
-              : '';
-
+          final dateText = _formaterHeure(message['created_at']);
+          final senderName =
+              sender is Map ? sender['name']?.toString() ?? '' : '';
           final initiales = _initiales(senderName);
 
           bool groupWithPrevious = false;
-
           if (index > 0) {
             final prevSender = _messages[index - 1]['sender'];
-
-            final prevRole = prevSender is Map
-                ? prevSender['role']?.toString()
-                : null;
-
+            final prevRole =
+                prevSender is Map ? prevSender['role']?.toString() : null;
             groupWithPrevious = prevRole == role;
           }
 
@@ -574,85 +505,58 @@ class _ChatScreenState extends State<ChatScreen> {
     required String initiales,
     required bool groupWithPrevious,
   }) {
+    // ✅ Largeur sécurisée : 65% max pour laisser place à l'avatar
+    final maxBubbleWidth = MediaQuery.of(context).size.width * 0.65;
+
     return Padding(
       padding: EdgeInsets.only(
-        bottom: 10,
-        top: groupWithPrevious ? 0 : 6,
+        bottom: 8,
+        top: groupWithPrevious ? 0 : 4,
       ),
       child: Row(
-        mainAxisAlignment: isParent
-            ? MainAxisAlignment.end
-            : MainAxisAlignment.start,
+        mainAxisAlignment:
+            isParent ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // ── Avatar Admin (gauche) ──
           if (!isParent)
             Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppTheme.primary, AppTheme.primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
+              width: 30,
+              height: 30,
+              decoration: const BoxDecoration(
+                color: _black,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primary.withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
               ),
               alignment: Alignment.center,
               child: Text(
                 initiales,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 11,
+                  color: _white,
+                  fontSize: 10,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 0.3,
                 ),
               ),
             ),
-
-          if (!isParent) const SizedBox(width: 8),
-
+          if (!isParent) const SizedBox(width: 6),
           Flexible(
             child: Container(
-              constraints: BoxConstraints(
-                maxWidth:
-                    MediaQuery.of(context).size.width * 0.72,
-              ),
+              constraints: BoxConstraints(maxWidth: maxBubbleWidth),
               padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 11,
+                horizontal: 12,
+                vertical: 9,
               ),
               decoration: BoxDecoration(
-                color: isParent
-                    ? AppTheme.primary
-                    : AppTheme.cardColor(context),
+                color: isParent ? _black : _white,
                 borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(16),
-                  topRight: const Radius.circular(16),
-                  bottomLeft:
-                      Radius.circular(isParent ? 16 : 4),
-                  bottomRight:
-                      Radius.circular(isParent ? 4 : 16),
+                  topLeft: const Radius.circular(14),
+                  topRight: const Radius.circular(14),
+                  bottomLeft: Radius.circular(isParent ? 14 : 4),
+                  bottomRight: Radius.circular(isParent ? 4 : 14),
                 ),
                 border: isParent
                     ? null
-                    : Border.all(color: AppTheme.border(context)),
-                boxShadow: [
-                  BoxShadow(
-                    color: isParent
-                        ? AppTheme.primary.withOpacity(0.25)
-                        : Colors.black.withOpacity(0.04),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
+                    : Border.all(color: _black.withOpacity(0.08)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -660,36 +564,35 @@ class _ChatScreenState extends State<ChatScreen> {
                 children: [
                   Text(
                     isParent ? 'Vous' : 'Administration',
-                    style: TextStyle(
-                      color: isParent
-                          ? Colors.white70
-                          : AppTheme.primaryDark,
-                      fontSize: 11,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: _orange,
+                      fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      letterSpacing: 0.2,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 4),
                   Text(
                     body,
                     style: TextStyle(
-                      color: isParent
-                          ? Colors.white
-                          : AppTheme.textDark(context),
-                      fontSize: 14,
-                      height: 1.45,
+                      color: isParent ? _white : _black,
+                      fontSize: 13.5,
+                      height: 1.4,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                   if (dateText.isNotEmpty) ...[
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Text(
                       dateText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: isParent
-                            ? Colors.white60
-                            : AppTheme.textMuted(context),
-                        fontSize: 10,
+                            ? _white.withOpacity(0.6)
+                            : _black.withOpacity(0.5),
+                        fontSize: 9.5,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -698,34 +601,24 @@ class _ChatScreenState extends State<ChatScreen> {
               ),
             ),
           ),
-
-          if (isParent) const SizedBox(width: 8),
-
-          // ── Avatar Parent (droite, gris) ──
+          if (isParent) const SizedBox(width: 6),
           if (isParent)
             Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: const Color(0xFF64748B),
+              width: 30,
+              height: 30,
+              decoration: const BoxDecoration(
+                color: _orange,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF64748B)
-                        .withOpacity(0.25),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
               ),
               alignment: Alignment.center,
               child: Text(
                 initiales,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 11,
+                  color: _black,
+                  fontSize: 10,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 0.3,
                 ),
               ),
             ),
@@ -736,104 +629,83 @@ class _ChatScreenState extends State<ChatScreen> {
 
   Widget _buildMessageInput() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-      decoration: BoxDecoration(
-        color: AppTheme.cardColor(context),
-        border: Border(
-          top: BorderSide(color: AppTheme.border(context)),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 10,
-            offset: const Offset(0, -3),
-          ),
-        ],
-      ),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+      decoration: const BoxDecoration(color: _white),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
             child: TextField(
               controller: _messageController,
+              focusNode: _inputFocusNode,
               minLines: 1,
               maxLines: 4,
               textCapitalization: TextCapitalization.sentences,
               enabled: !_sending,
               onSubmitted: (_) => _sendMessage(),
-              style: TextStyle(
-                color: AppTheme.textDark(context),
+              style: const TextStyle(
+                color: _black,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
               decoration: InputDecoration(
                 hintText: 'Écrire un message...',
-                hintStyle: TextStyle(
-                  color: AppTheme.textMuted(context),
+                hintStyle: const TextStyle(
+                  color: _black,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
                 filled: true,
-                fillColor: Theme.of(context).scaffoldBackgroundColor,
+                fillColor: _white,
                 contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
+                  horizontal: 14,
+                  vertical: 10,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
-                  borderSide:
-                      BorderSide(color: AppTheme.border(context)),
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(
+                    color: _black.withOpacity(0.1),
+                  ),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                   borderSide: const BorderSide(
-                    color: AppTheme.primary,
+                    color: _orange,
                     width: 1.5,
                   ),
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 6),
           SizedBox(
-            width: 48,
-            height: 48,
+            width: 44,
+            height: 44,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [AppTheme.primary, AppTheme.primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppTheme.primary.withOpacity(0.35),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+                color: _black,
+                borderRadius: BorderRadius.circular(12),
               ),
               child: IconButton(
                 tooltip: 'Envoyer',
                 onPressed: _sending ? null : _sendMessage,
                 icon: _sending
                     ? const SizedBox(
-                        width: 20,
-                        height: 20,
+                        width: 18,
+                        height: 18,
                         child: CircularProgressIndicator(
-                          color: Colors.white,
+                          color: _white,
                           strokeWidth: 2,
                         ),
                       )
                     : _svg(
                         asset: 'assets/icons/send.svg',
-                        color: Colors.white,
-                        size: 21,
+                        color: _white,
+                        size: 20,
                       ),
               ),
             ),
@@ -845,47 +717,34 @@ class _ChatScreenState extends State<ChatScreen> {
 
   String _initiales(String name) {
     if (name.trim().isEmpty) return '?';
-
     final parts = name.trim().split(RegExp(r'\s+'));
-
     return parts
-        .where((part) => part.isNotEmpty)
-        .map((part) => part[0])
+        .where((p) => p.isNotEmpty)
+        .map((p) => p[0])
         .take(2)
         .join()
         .toUpperCase();
   }
 
   String _formaterHeure(dynamic value) {
-    if (value == null || value.toString().isEmpty) {
-      return '';
-    }
-
+    if (value == null || value.toString().isEmpty) return '';
     final date = DateTime.tryParse(value.toString());
-
     if (date == null) return '';
-
     final local = date.toLocal();
     final now = DateTime.now();
     final diff = now.difference(local);
 
-    if (diff.inMinutes < 1) return 'À l\u2019instant';
-
-    if (diff.inMinutes < 60) {
-      return 'Il y a ${diff.inMinutes} min';
-    }
-
+    if (diff.inMinutes < 1) return 'À l’instant';
+    if (diff.inMinutes < 60) return 'Il y a ${diff.inMinutes} min';
     if (diff.inHours < 24) {
       final h = local.hour.toString().padLeft(2, '0');
       final m = local.minute.toString().padLeft(2, '0');
       return '$h:$m';
     }
-
     final j = local.day.toString().padLeft(2, '0');
     final mo = local.month.toString().padLeft(2, '0');
     final h = local.hour.toString().padLeft(2, '0');
     final m = local.minute.toString().padLeft(2, '0');
-
     return '$j/$mo · $h:$m';
   }
 }

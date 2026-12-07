@@ -11,143 +11,120 @@
         body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-            background: #f3f6fb;
+            background: #1a2a3a;
             color: #0f172a;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* ═════════════════════════════════════════════
-           HEADER
-           ═════════════════════════════════════════════ */
-        header {
-            background: linear-gradient(120deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            padding: 20px 30px;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+        /* Arrière-plan brumeux */
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(251, 146, 60, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: -1;
         }
 
-        .header-inner {
-            max-width: 1200px;
-            margin: auto;
+        /* ── Navigation flottante ── */
+        .eden-nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 16px 28px;
+            margin: 20px auto;
+            max-width: 1000px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
         }
 
-        .header-logo {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .eden-nav-left { display: flex; align-items: center; gap: 14px; }
+
+        .eden-nav-logo {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
         }
 
-        .header-logo svg {
-            width: 24px;
-            height: 24px;
-            stroke: white;
+        .eden-nav-logo svg { width: 24px; height: 24px; fill: #fb923c; }
+
+        .eden-nav-title h1 {
+            margin: 0; font-size: 18px; font-weight: 600;
+            letter-spacing: -0.3px; color: #ffffff;
         }
 
-        header h2 {
-            margin: 0 0 4px;
-            font-size: 19px;
-            font-weight: 700;
-            letter-spacing: -0.4px;
+        .eden-nav-title p {
+            margin: 0; color: #94a3b8; font-size: 12px; font-weight: 400;
         }
 
-        header p {
-            margin: 0;
-            color: #dbeafe;
-            font-size: 12.5px;
-            font-weight: 500;
+        .eden-nav-right { display: flex; align-items: center; gap: 12px; }
+
+        /* Bouton retour */
+        .eden-back-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff; text-decoration: none; flex-shrink: 0;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        /* ═════════════════════════════════════════════
-           MAIN
-           ═════════════════════════════════════════════ */
-        .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+        .eden-back-btn svg { width: 22px; height: 22px; stroke: currentColor; }
+        .eden-back-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateX(-2px); color: #ffffff; }
 
-        /* ── Bouton retour ── */
-        .back {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 18px;
-            color: #2563eb;
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 10px;
-            background: white;
-            border: 1px solid #dce4f0;
-            box-shadow: 0 3px 10px rgba(15, 31, 61, 0.04);
-            transition: all 0.18s ease;
-        }
+        /* ── Conteneur principal ── */
+        .eden-content { max-width: 1000px; margin: 0 auto; padding: 0 20px 40px; }
 
-        .back svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-        }
-
-        .back:hover {
-            background: #eff6ff;
-            border-color: #2563eb;
-            transform: translateX(-3px);
-            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.15);
-        }
-
-        /* ── Panel ── */
+        /* ── Panneau (BLANC) ── */
         .panel {
-            background: white;
-            padding: 26px;
-            border-radius: 16px;
-            border: 1px solid #e5eaf2;
-            box-shadow: 0 6px 18px rgba(15, 31, 61, 0.05);
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 32px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
         }
 
         .panel-header {
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 22px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #eef2f8;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
         }
 
         .panel-icon {
-            width: 50px;
-            height: 50px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
             flex-shrink: 0;
         }
 
-        .panel-icon svg {
-            width: 26px;
-            height: 26px;
-            stroke: white;
-        }
+        .panel-icon svg { width: 26px; height: 26px; stroke: #fb923c; }
 
         .panel-header-text h1 {
             margin: 0 0 4px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #0f1f3d;
+            font-size: 22px;
+            font-weight: 600;
+            color: #0f172a;
             letter-spacing: -0.4px;
         }
 
@@ -158,53 +135,49 @@
             font-weight: 500;
         }
 
-        /* ═════════════════════════════════════════════
-           CONVERSATION ROW
-           ═════════════════════════════════════════════ */
+        /* ── Conversation Row ── */
         .conversation {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            padding: 16px;
-            border-radius: 12px;
-            margin-bottom: 8px;
+            padding: 18px;
+            border-radius: 20px;
+            margin-bottom: 10px;
             border: 1px solid transparent;
-            transition: all 0.18s ease;
+            transition: all 0.2s ease;
         }
 
         .conversation:hover {
             background: #f8fafc;
-            border-color: #e5eaf2;
+            border-color: #e2e8f0;
             transform: translateX(3px);
         }
 
-        .conversation:last-child {
-            margin-bottom: 0;
-        }
+        .conversation:last-child { margin-bottom: 0; }
 
-        /* ── Côté gauche : avatar + infos ── */
+        /* Côté gauche : avatar + infos */
         .conversation-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
             min-width: 0;
             flex: 1;
         }
 
         .avatar {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #c2410c;
             font-weight: 700;
-            font-size: 15px;
+            font-size: 16px;
             letter-spacing: 0.3px;
-            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.25);
             flex-shrink: 0;
         }
 
@@ -215,10 +188,10 @@
 
         .details strong {
             display: block;
-            color: #0f1f3d;
+            color: #0f172a; /* Noir */
             font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 5px;
+            font-weight: 600;
+            margin-bottom: 6px;
             letter-spacing: -0.2px;
         }
 
@@ -235,70 +208,69 @@
         }
 
         .detail-row svg {
-            width: 13px;
-            height: 13px;
+            width: 14px;
+            height: 14px;
             stroke: #94a3b8;
             flex-shrink: 0;
         }
 
         .detail-row.messages {
-            color: #2563eb;
+            color: #c2410c;
         }
 
         .detail-row.messages svg {
-            stroke: #2563eb;
+            stroke: #fb923c;
         }
 
         /* ── Bouton "Ouvrir" ── */
-        .btn {
+        .btn-ouvrir {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
+            background: #fb923c;
+            color: #0f172a;
             text-decoration: none;
-            padding: 11px 18px;
-            border-radius: 10px;
+            padding: 12px 20px;
+            border-radius: 16px;
             white-space: nowrap;
             font-size: 13.5px;
             font-weight: 600;
-            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
-            transition: all 0.18s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        .btn svg {
-            width: 15px;
-            height: 15px;
+        .btn-ouvrir svg {
+            width: 16px;
+            height: 16px;
             stroke: currentColor;
-            transition: transform 0.18s ease;
+            transition: transform 0.2s ease;
         }
 
-        .btn:hover {
+        .btn-ouvrir:hover {
+            background: #f97316;
+            color: #0f172a;
             transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.4);
         }
 
-        .btn:hover svg {
+        .btn-ouvrir:hover svg {
             transform: translateX(3px);
         }
 
-        /* ═════════════════════════════════════════════
-           ÉTAT VIDE
-           ═════════════════════════════════════════════ */
+        /* ── État vide ── */
         .empty {
-            padding: 45px 20px;
+            padding: 50px 20px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .empty-illustration {
             width: 90px;
             height: 90px;
             border-radius: 50%;
-            background: #eff6ff;
+            background: rgba(251, 146, 60, 0.1);
+            border: 1px solid rgba(251, 146, 60, 0.2);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -308,14 +280,14 @@
         .empty-illustration svg {
             width: 40px;
             height: 40px;
-            stroke: #2563eb;
+            stroke: #fb923c;
         }
 
         .empty h3 {
             margin: 0;
-            font-size: 16px;
-            font-weight: 700;
-            color: #0f1f3d;
+            font-size: 17px;
+            font-weight: 600;
+            color: #0f172a;
             letter-spacing: -0.2px;
         }
 
@@ -328,108 +300,65 @@
             max-width: 380px;
         }
 
-        /* ═════════════════════════════════════════════
-           RESPONSIVE
-           ═════════════════════════════════════════════ */
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .eden-nav { flex-direction: column; border-radius: 30px; padding: 16px; top: 10px; }
+            .eden-nav-right { width: 100%; justify-content: flex-end; }
+        }
+
         @media (max-width: 600px) {
-            header {
-                padding: 16px 20px;
-            }
-
-            header h2 {
-                font-size: 16px;
-            }
-
-            header p {
-                font-size: 11.5px;
-            }
-
-            .header-logo {
-                width: 40px;
-                height: 40px;
-            }
-
-            .header-logo svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .container {
-                padding: 0 16px;
-                margin: 20px auto;
-            }
-
-            .panel {
-                padding: 20px;
-            }
-
-            .panel-header {
-                gap: 12px;
-            }
-
-            .panel-icon {
-                width: 44px;
-                height: 44px;
-            }
-
-            .panel-icon svg {
-                width: 22px;
-                height: 22px;
-            }
-
-            .panel-header-text h1 {
-                font-size: 17px;
-            }
-
-            .conversation {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 14px;
-            }
-
-            .conversation-left {
-                width: 100%;
-            }
-
-            .btn {
-                justify-content: center;
-                width: 100%;
-            }
+            .eden-nav { margin: 12px; padding: 14px; }
+            .eden-nav-title h1 { font-size: 16px; }
+            .eden-nav-title p { font-size: 11px; }
+            .eden-nav-logo { width: 38px; height: 38px; }
+            .eden-back-btn { width: 38px; height: 38px; }
+            .eden-content { padding: 0 12px 30px; }
+            .panel { padding: 24px; border-radius: 24px; }
+            .panel-header { gap: 12px; }
+            .panel-icon { width: 44px; height: 44px; }
+            .panel-icon svg { width: 22px; height: 22px; }
+            .panel-header-text h1 { font-size: 18px; }
+            .conversation { flex-direction: column; align-items: stretch; padding: 16px; }
+            .conversation-left { width: 100%; }
+            .btn-ouvrir { justify-content: center; width: 100%; }
         }
     </style>
 </head>
 <body>
+    <!-- Arrière-plan brumeux -->
+    <div class="bg-overlay"></div>
 
-    {{-- ═════════════════════════════════════════════
-         HEADER
-         ═════════════════════════════════════════════ --}}
-    <header>
-        <div class="header-inner">
-            <div class="header-logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    <!-- ═══════════════════════════════════════════
+         NAVIGATION FLOTTANTE
+         ═══════════════════════════════════════════ -->
+    <nav class="eden-nav">
+        <div class="eden-nav-left">
+            <div class="eden-nav-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
                 </svg>
             </div>
-            <div>
-                <h2>École Eden — Administration</h2>
-                <p>Messagerie interne</p>
+            <div class="eden-nav-title">
+                <h1>Messagerie interne</h1>
+                <p>École Eden — Administration</p>
             </div>
         </div>
-    </header>
 
-    <main class="container">
+        <div class="eden-nav-right">
+            <a href="{{ url('/admin') }}" class="eden-back-btn" title="Retour au tableau de bord">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
 
-        {{-- ── Bouton retour ── --}}
-        <a class="back" href="{{ url('/admin') }}">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"/>
-                <polyline points="12 19 5 12 12 5"/>
-            </svg>
-            Retour au tableau de bord
-        </a>
+    <!-- ═══════════════════════════════════════════
+         CONTENU PRINCIPAL
+         ═══════════════════════════════════════════ -->
+    <main class="eden-content">
 
-        {{-- ── Panel Messagerie ── --}}
         <section class="panel">
 
             <div class="panel-header">
@@ -444,7 +373,7 @@
                 </div>
             </div>
 
-            {{-- ── Liste des conversations ── --}}
+            {{-- Liste des conversations --}}
             @forelse ($conversations as $conversation)
                 <div class="conversation">
 
@@ -464,9 +393,7 @@
 
                         {{-- Détails --}}
                         <div class="details">
-                            <strong>
-                                {{ $conversation->parent?->name ?? 'Parent inconnu' }}
-                            </strong>
+                            <strong>{{ $conversation->parent?->name ?? 'Parent inconnu' }}</strong>
 
                             <div class="detail-row">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -488,15 +415,13 @@
                                     <circle cx="12" cy="12" r="10"/>
                                     <polyline points="12 6 12 12 16 14"/>
                                 </svg>
-                                Dernière activité :
-                                {{ $conversation->last_message_at?->format('d/m/Y H:i') ?? 'Aucune' }}
+                                Dernière activité : {{ $conversation->last_message_at?->format('d/m/Y H:i') ?? 'Aucune' }}
                             </div>
                         </div>
                     </div>
 
                     {{-- Bouton "Ouvrir" --}}
-                    <a class="btn"
-                       href="{{ url('/admin/messages/' . $conversation->id) }}">
+                    <a class="btn-ouvrir" href="{{ url('/admin/messages/' . $conversation->id) }}">
                         Ouvrir
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"/>
