@@ -26,11 +26,6 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -38,13 +33,26 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-  public function students(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
-{
-    return $this->belongsToMany(
-        Student::class,
-        'parent_student',
-        'user_id',
-        'student_id'
-    )->withTimestamps();
-}
+
+    // Relation entre un parent et ses enfants.
+    public function students(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Student::class,
+            'parent_student',
+            'user_id',
+            'student_id'
+        )->withTimestamps();
+    }
+
+    // Relation entre un enseignant et ses classes.
+    public function schoolClasses(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            SchoolClass::class,
+            'teacher_school_class',
+            'teacher_id',
+            'school_class_id'
+        )->withTimestamps();
+    }
 }

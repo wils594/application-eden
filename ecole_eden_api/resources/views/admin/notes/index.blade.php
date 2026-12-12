@@ -32,7 +32,7 @@
             z-index: -1;
         }
 
-        /* ── Navigation flottante (Glassmorphism) ── */
+        /* ── Navigation flottante ── */
         .eden-nav {
             background: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(20px);
@@ -196,7 +196,6 @@
 
         .eden-input-wrap .form-control::placeholder { color: #64748b; }
 
-        /* Select chevron personnalisé */
         .eden-input-wrap .form-select {
             appearance: none;
             -webkit-appearance: none;
@@ -287,7 +286,7 @@
         .eden-error ul { margin: 0; padding-left: 20px; }
         .eden-error li { margin-bottom: 3px; }
 
-        /* ── Bouton principal (Orange) ── */
+        /* ── Bouton principal ── */
         .btn-eden {
             background: #fb923c;
             border: none;
@@ -310,7 +309,7 @@
 
         .btn-eden svg { width: 18px; height: 18px; stroke: currentColor; }
 
-        /* ── Tableau en verre ── */
+        /* ── Tableau ── */
         .eden-table-wrap {
             overflow-x: auto;
             border-radius: 20px;
@@ -418,9 +417,7 @@
     <!-- Arrière-plan brumeux -->
     <div class="bg-overlay"></div>
 
-    <!-- ═══════════════════════════════════════════
-         NAVIGATION FLOTTANTE
-         ═══════════════════════════════════════════ -->
+    <!-- Navigation flottante -->
     <nav class="eden-nav">
         <div class="eden-nav-left">
             <div class="eden-nav-logo">
@@ -435,7 +432,8 @@
         </div>
 
         <div class="eden-nav-right">
-            <a href="{{ url('/admin') }}" class="eden-back-btn" title="Retour au tableau de bord">
+            {{-- ✅ Lien retour avec variable $backUrl --}}
+            <a href="{{ $backUrl ?? url('/admin') }}" class="eden-back-btn" title="Retour au tableau de bord">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="19" y1="12" x2="5" y2="12"/>
                     <polyline points="12 19 5 12 12 5"/>
@@ -444,9 +442,7 @@
         </div>
     </nav>
 
-    <!-- ═══════════════════════════════════════════
-         CONTENU PRINCIPAL
-         ═══════════════════════════════════════════ -->
+    <!-- Contenu principal -->
     <div class="eden-content">
 
         {{-- Succès --}}
@@ -483,7 +479,8 @@
         <div class="eden-card">
             <h2>Enregistrer une note</h2>
 
-            <form method="POST" action="{{ route('admin.notes.store') }}" enctype="multipart/form-data">
+            {{-- ✅ Action du formulaire avec variable $formAction --}}
+            <form action="{{ $formAction ?? route('admin.notes.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
                 <div class="row g-3">

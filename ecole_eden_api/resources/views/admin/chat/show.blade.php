@@ -11,140 +11,117 @@
         body {
             margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-            background: #f3f6fb;
+            background: #1a2a3a;
             color: #0f172a;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* ═════════════════════════════════════════════
-           HEADER
-           ═════════════════════════════════════════════ */
-        header {
-            background: linear-gradient(120deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            padding: 20px 30px;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(251, 146, 60, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: -1;
         }
 
-        .header-inner {
-            max-width: 1200px;
-            margin: auto;
+        .eden-nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 16px 28px;
+            margin: 20px auto;
+            max-width: 900px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
         }
 
-        .header-logo {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .eden-nav-left { display: flex; align-items: center; gap: 14px; }
+
+        .eden-nav-logo {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
         }
 
-        .header-logo svg {
-            width: 24px;
-            height: 24px;
-            stroke: white;
+        .eden-nav-logo svg { width: 24px; height: 24px; fill: #fb923c; }
+
+        .eden-nav-title h1 {
+            margin: 0; font-size: 18px; font-weight: 600;
+            letter-spacing: -0.3px; color: #ffffff;
         }
 
-        header h2 {
-            margin: 0 0 4px;
-            font-size: 19px;
-            font-weight: 700;
-            letter-spacing: -0.4px;
+        .eden-nav-title p {
+            margin: 0; color: #94a3b8; font-size: 12px; font-weight: 400;
         }
 
-        header p {
-            margin: 0;
-            color: #dbeafe;
-            font-size: 12.5px;
-            font-weight: 500;
+        .eden-nav-right { display: flex; align-items: center; gap: 12px; }
+
+        .eden-back-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff; text-decoration: none; flex-shrink: 0;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        /* ═════════════════════════════════════════════
-           MAIN
-           ═════════════════════════════════════════════ */
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 16px;
+        .eden-back-btn svg { width: 22px; height: 22px; stroke: currentColor; }
+        .eden-back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-2px);
+            color: #ffffff;
         }
 
-        /* ── Bouton retour ── */
-        .back {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 18px;
-            color: #2563eb;
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 8px 14px;
-            border-radius: 10px;
-            background: white;
-            border: 1px solid #dce4f0;
-            box-shadow: 0 3px 10px rgba(15, 31, 61, 0.04);
-            transition: all 0.18s ease;
-        }
+        .eden-content { max-width: 900px; margin: 0 auto; padding: 0 20px 40px; }
 
-        .back svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-        }
-
-        .back:hover {
-            background: #eff6ff;
-            border-color: #2563eb;
-            transform: translateX(-3px);
-            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.15);
-        }
-
-        /* ── Panel (conteneur type chat) ── */
         .panel {
-            background: white;
-            border-radius: 16px;
-            border: 1px solid #e5eaf2;
-            box-shadow: 0 6px 18px rgba(15, 31, 61, 0.05);
+            background: #ffffff;
+            border-radius: 32px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            max-height: calc(100vh - 200px);
+            max-height: calc(100vh - 220px);
         }
 
-        /* ═════════════════════════════════════════════
-           EN-TÊTE PARENT (fixe en haut du panel)
-           ═════════════════════════════════════════════ */
         .parent-info {
             display: flex;
             align-items: center;
             gap: 16px;
-            padding: 18px 22px;
+            padding: 20px 24px;
             background: #f8fafc;
-            border-bottom: 1px solid #eef2f8;
+            border-bottom: 1px solid #f1f5f9;
             flex-shrink: 0;
         }
 
         .parent-avatar {
             width: 52px;
             height: 52px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-radius: 50%;
+            background: rgba(251, 146, 60, 0.15);
+            border: 1px solid rgba(251, 146, 60, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #c2410c;
             font-weight: 700;
             font-size: 17px;
             letter-spacing: 0.5px;
-            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
             flex-shrink: 0;
         }
 
@@ -153,8 +130,8 @@
         .parent-info-text h1 {
             margin: 0 0 6px;
             font-size: 17px;
-            font-weight: 700;
-            color: #0f1f3d;
+            font-weight: 600;
+            color: #0f172a;
             letter-spacing: -0.3px;
         }
 
@@ -180,19 +157,16 @@
             flex-shrink: 0;
         }
 
-        /* ═════════════════════════════════════════════
-           BANDEAU SUCCÈS
-           ═════════════════════════════════════════════ */
         .success {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 14px;
-            margin: 14px 22px 0;
-            border-radius: 10px;
-            background: #dcfce7;
+            padding: 12px 16px;
+            margin: 14px 24px 0;
+            border-radius: 12px;
+            background: rgba(34, 197, 94, 0.1);
             color: #166534;
-            border: 1px solid #bbf7d0;
+            border: 1px solid rgba(34, 197, 94, 0.2);
             font-size: 13.5px;
             font-weight: 500;
             flex-shrink: 0;
@@ -205,12 +179,9 @@
             flex-shrink: 0;
         }
 
-        /* ═════════════════════════════════════════════
-           MESSAGES (BULLES) — conteneur scrollable
-           ═════════════════════════════════════════════ */
         .messages {
             flex: 1;
-            padding: 20px 22px 12px;
+            padding: 20px 24px 12px;
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -219,20 +190,10 @@
             background: #ffffff;
         }
 
-        .messages::-webkit-scrollbar {
-            width: 6px;
-        }
+        .messages::-webkit-scrollbar { width: 6px; }
+        .messages::-webkit-scrollbar-thumb { background: #dce4f0; border-radius: 10px; }
+        .messages::-webkit-scrollbar-thumb:hover { background: #b6c4d9; }
 
-        .messages::-webkit-scrollbar-thumb {
-            background: #dce4f0;
-            border-radius: 10px;
-        }
-
-        .messages::-webkit-scrollbar-thumb:hover {
-            background: #b6c4d9;
-        }
-
-        /* ── Chaque message (ligne) ── */
         .message {
             display: flex;
             gap: 10px;
@@ -241,23 +202,10 @@
             margin-bottom: 4px;
         }
 
-        /* Groupe : pas de margin si même auteur consécutif */
-        .message.grouped {
-            margin-bottom: 0;
-        }
+        .message.grouped { margin-bottom: 0; }
+        .parent-message { align-self: flex-start; }
+        .admin-message { align-self: flex-end; flex-direction: row-reverse; }
 
-        /* Parent (gauche) */
-        .parent-message {
-            align-self: flex-start;
-        }
-
-        /* Admin (droite) */
-        .admin-message {
-            align-self: flex-end;
-            flex-direction: row-reverse;
-        }
-
-        /* ── Avatar ── */
         .bubble-avatar {
             width: 32px;
             height: 32px;
@@ -265,27 +213,22 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #ffffff;
             font-size: 11px;
             font-weight: 700;
             flex-shrink: 0;
             letter-spacing: 0.3px;
         }
 
-        .parent-message .bubble-avatar {
-            background: linear-gradient(135deg, #64748b, #475569);
-        }
+        .parent-message .bubble-avatar { background: #64748b; }
 
         .admin-message .bubble-avatar {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            background: #fb923c;
+            color: #0f172a;
         }
 
-        /* Avatar masqué si groupé */
-        .message.grouped .bubble-avatar {
-            visibility: hidden;
-        }
+        .message.grouped .bubble-avatar { visibility: hidden; }
 
-        /* ── Bulle ── */
         .bubble {
             padding: 10px 14px;
             border-radius: 16px;
@@ -296,27 +239,19 @@
 
         .parent-message .bubble {
             background: #f1f5f9;
-            border: 1px solid #e5eaf2;
+            border: 1px solid #e2e8f0;
             border-bottom-left-radius: 4px;
         }
 
         .admin-message .bubble {
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
+            background: #fb923c;
+            color: #0f172a;
             border-bottom-right-radius: 4px;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
         }
 
-        /* Bulle groupée : coins ajustés */
-        .message.grouped.parent-message .bubble {
-            border-top-left-radius: 4px;
-        }
+        .message.grouped.parent-message .bubble { border-top-left-radius: 4px; }
+        .message.grouped.admin-message .bubble { border-top-right-radius: 4px; }
 
-        .message.grouped.admin-message .bubble {
-            border-top-right-radius: 4px;
-        }
-
-        /* Sender : masqué si groupé */
         .sender {
             display: block;
             font-size: 11px;
@@ -326,11 +261,9 @@
         }
 
         .parent-message .sender { color: #334155; }
-        .admin-message .sender { color: #dbeafe; }
-
+        .admin-message .sender { color: #0f172a; opacity: 0.7; }
         .message.grouped .sender { display: none; }
 
-        /* Body */
         .bubble p {
             margin: 0;
             white-space: pre-wrap;
@@ -339,7 +272,6 @@
             font-weight: 500;
         }
 
-        /* Date */
         .date {
             display: block;
             font-size: 10px;
@@ -349,9 +281,8 @@
         }
 
         .parent-message .date { color: #94a3b8; }
-        .admin-message .date { color: #bfdbfe; }
+        .admin-message .date { color: #0f172a; opacity: 0.6; }
 
-        /* ── État vide ── */
         .empty {
             text-align: center;
             padding: 40px 20px;
@@ -360,53 +291,49 @@
             line-height: 1.6;
             font-weight: 500;
             background: #f8fafc;
-            border-radius: 12px;
+            border-radius: 16px;
             border: 1px dashed #e2e8f0;
             margin: auto;
         }
 
-        /* ═════════════════════════════════════════════
-           BARRE DE SAISIE (style Messenger)
-           ═════════════════════════════════════════════ */
         .reply-section {
-            padding: 14px 22px 18px;
-            border-top: 1px solid #eef2f8;
-            background: white;
+            padding: 16px 24px 20px;
+            border-top: 1px solid #f1f5f9;
+            background: #ffffff;
             flex-shrink: 0;
         }
 
         .reply-section form {
             display: flex;
+            flex-direction: column;
             gap: 10px;
-            align-items: flex-end;
+            align-items: stretch;
         }
 
         .reply-section textarea {
-            flex: 1;
+            width: 100%;
             min-height: 44px;
             max-height: 120px;
-            padding: 11px 16px;
-            border: 1px solid #dce4f0;
+            padding: 12px 18px;
+            border: 1px solid #e2e8f0;
             border-radius: 22px;
             font: inherit;
             font-size: 14px;
             resize: none;
-            color: #0f1f3d;
+            color: #0f172a;
             outline: none;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: border-color 0.2s ease, background 0.2s ease;
             background: #f8fafc;
             overflow-y: auto;
             line-height: 1.4;
         }
 
-        .reply-section textarea::placeholder {
-            color: #94a3b8;
-        }
+        .reply-section textarea::placeholder { color: #94a3b8; }
 
         .reply-section textarea:focus {
-            border-color: #2563eb;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            border-color: #fb923c;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
         }
 
         .error {
@@ -419,14 +346,6 @@
             margin-top: 8px;
         }
 
-        .error svg {
-            width: 16px;
-            height: 16px;
-            stroke: #dc2626;
-            flex-shrink: 0;
-        }
-
-        /* Bouton Envoyer rond (style Messenger) */
         .send-btn {
             display: inline-flex;
             align-items: center;
@@ -435,11 +354,10 @@
             height: 46px;
             border: none;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white;
+            background: #fb923c;
+            color: #0f172a;
             cursor: pointer;
-            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
-            transition: all 0.18s ease;
+            transition: background 0.2s ease, transform 0.2s ease;
             flex-shrink: 0;
         }
 
@@ -451,99 +369,136 @@
         }
 
         .send-btn:hover {
+            background: #f97316;
             transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.4);
         }
 
-        .send-btn:active {
-            transform: translateY(0) scale(0.98);
+        .send-btn:active { transform: translateY(0) scale(0.98); }
+
+        /* Messagerie vocale */
+        .voice-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        /* ═════════════════════════════════════════════
-           RESPONSIVE
-           ═════════════════════════════════════════════ */
+        .voice-btn {
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: #f1f5f9;
+            color: #0f172a;
+            flex-shrink: 0;
+        }
+
+        .voice-btn.record { background: #fb923c; }
+        .voice-btn.stop { background: #fee2e2; color: #991b1b; }
+
+        .voice-btn:disabled,
+        .send-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .voice-btn svg { width: 20px; height: 20px; }
+
+        .voice-status {
+            color: #64748b;
+            font-size: 12px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .voice-preview {
+            display: none;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .voice-preview audio,
+        .message-audio {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            height: 40px;
+        }
+
+        .message-audio { margin: 8px 0; }
+
+        .voice-duration {
+            display: block;
+            margin-top: 4px;
+            font-size: 10px;
+            opacity: .8;
+        }
+
+        @media (max-width: 900px) {
+            .eden-nav {
+                flex-direction: column;
+                border-radius: 30px;
+                padding: 16px;
+                top: 10px;
+            }
+            .eden-nav-right { width: 100%; justify-content: flex-end; }
+        }
+
         @media (max-width: 600px) {
-            header { padding: 16px 20px; }
-            header h2 { font-size: 16px; }
-            header p { font-size: 11.5px; }
-
-            .header-logo { width: 40px; height: 40px; }
-            .header-logo svg { width: 20px; height: 20px; }
-
-            .container { padding: 0 12px; margin: 20px auto; }
-
-            .panel { max-height: calc(100vh - 160px); }
-
-            .parent-info {
-                padding: 14px 16px;
-                gap: 12px;
-            }
-
-            .parent-avatar {
-                width: 44px;
-                height: 44px;
-                font-size: 15px;
-            }
-
+            .eden-nav { margin: 12px; padding: 14px; }
+            .eden-nav-title h1 { font-size: 16px; }
+            .eden-nav-title p { font-size: 11px; }
+            .eden-nav-logo { width: 38px; height: 38px; }
+            .eden-back-btn { width: 38px; height: 38px; }
+            .eden-content { padding: 0 12px 30px; }
+            .panel { max-height: calc(100vh - 180px); border-radius: 24px; }
+            .parent-info { padding: 14px 18px; gap: 12px; }
+            .parent-avatar { width: 44px; height: 44px; font-size: 15px; }
             .parent-info-text h1 { font-size: 15px; }
-
-            .messages { padding: 16px 14px 10px; }
-
+            .messages { padding: 16px 16px 10px; }
             .message { max-width: 95%; }
-
             .bubble { padding: 9px 12px; }
             .bubble p { font-size: 13px; }
-
-            .reply-section { padding: 12px 14px 14px; }
-
-            .reply-section textarea {
-                font-size: 13.5px;
-            }
-
-            .send-btn {
-                width: 42px;
-                height: 42px;
-            }
+            .reply-section { padding: 12px 16px 14px; }
+            .reply-section textarea { font-size: 13.5px; }
+            .send-btn { width: 42px; height: 42px; }
         }
     </style>
 </head>
 
 <body>
+    <div class="bg-overlay"></div>
 
-    {{-- ═════════════════════════════════════════════
-         HEADER
-         ═════════════════════════════════════════════ --}}
-    <header>
-        <div class="header-inner">
-            <div class="header-logo">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+    <nav class="eden-nav">
+        <div class="eden-nav-left">
+            <div class="eden-nav-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
                 </svg>
             </div>
-            <div>
-                <h2>École Eden — Administration</h2>
-                <p>Discussion avec un parent</p>
+            <div class="eden-nav-title">
+                <h1>Discussion avec un parent</h1>
+                <p>École Eden — Administration</p>
             </div>
         </div>
-    </header>
 
-    <main class="container">
+        <div class="eden-nav-right">
+            <a href="{{ route('admin.messages.index') }}" class="eden-back-btn" title="Retour aux conversations">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
 
-        {{-- ── Bouton retour ── --}}
-        <a class="back" href="{{ route('admin.messages.index') }}">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="19" y1="12" x2="5" y2="12"/>
-                <polyline points="12 19 5 12 12 5"/>
-            </svg>
-            Retour aux conversations
-        </a>
-
+    <main class="eden-content">
         <section class="panel">
 
-            {{-- ═══════════════════════════════════════
-                 EN-TÊTE PARENT
-                 ═══════════════════════════════════════ --}}
             <div class="parent-info">
                 <div class="parent-avatar">
                     @php
@@ -578,9 +533,6 @@
                 </div>
             </div>
 
-            {{-- ═══════════════════════════════════════
-                 BANDEAU SUCCÈS
-                 ═══════════════════════════════════════ --}}
             @if (session('success'))
                 <div class="success">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -591,17 +543,10 @@
                 </div>
             @endif
 
-            {{-- ═══════════════════════════════════════
-                 MESSAGES (BULLES)
-                 ═══════════════════════════════════════ --}}
-            <div
-                class="messages"
-                id="messagesContainer"
-                data-fetch-url="{{ route('admin.messages.fetch', $conversation) }}"
-            >
-                @php
-                    $previousRole = null;
-                @endphp
+            <div class="messages" id="messagesContainer"
+                data-fetch-url="{{ route('admin.messages.fetch', $conversation) }}">
+
+                @php $previousRole = null; @endphp
 
                 @forelse ($conversation->messages as $message)
                     @php
@@ -617,21 +562,31 @@
                             ->join('');
                     @endphp
 
-                    <div
-                        class="message {{ $isAdmin ? 'admin-message' : 'parent-message' }} {{ $isGrouped ? 'grouped' : '' }}"
-                        data-message-id="{{ $message->id }}"
-                    >
+                    <div class="message {{ $isAdmin ? 'admin-message' : 'parent-message' }} {{ $isGrouped ? 'grouped' : '' }}"
+                        data-message-id="{{ $message->id }}">
+
                         <div class="bubble-avatar">
                             {{ mb_strtoupper($senderInit) }}
                         </div>
 
                         <div class="bubble">
                             <span class="sender">
-                                {{ $senderName }}
-                                ({{ $isAdmin ? 'Administration' : 'Parent' }})
+                                {{ $senderName }} ({{ $isAdmin ? 'Administration' : 'Parent' }})
                             </span>
 
-                            <p>{{ $message->body }}</p>
+                            @if ($message->type === 'audio' && $message->audio_path)
+                                <audio class="message-audio" controls preload="metadata"
+                                    src="{{ route('admin.messages.audio', [$conversation, $message]) }}">
+                                </audio>
+
+                                @if ($message->audio_duration)
+                                    <span class="voice-duration">
+                                        {{ $message->audio_duration }} seconde(s)
+                                    </span>
+                                @endif
+                            @elseif (filled($message->body))
+                                <p>{{ $message->body }}</p>
+                            @endif
 
                             <span class="date">
                                 {{ $message->created_at?->format('d/m/Y à H:i') }}
@@ -646,58 +601,104 @@
                 @endforelse
             </div>
 
-            {{-- ═══════════════════════════════════════
-                 BARRE DE RÉPONSE (style Messenger)
-                 ═══════════════════════════════════════ --}}
             <div class="reply-section">
-                <form method="POST"
-                      action="{{ route('admin.messages.reply', $conversation) }}">
+                <form id="replyForm" method="POST" enctype="multipart/form-data"
+                    action="{{ route('admin.messages.reply', $conversation) }}">
+
                     @csrf
 
-                    <textarea
-                        name="body"
+                    <textarea name="body" id="messageBody"
                         placeholder="Écrivez votre réponse ici..."
-                        required
-                        maxlength="5000"
-                    >{{ old('body') }}</textarea>
+                        maxlength="5000">{{ old('body') }}</textarea>
 
-                    <button type="submit" class="send-btn" title="Envoyer">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="22" y1="2" x2="11" y2="13"/>
-                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                        </svg>
-                    </button>
+                    <div class="voice-controls">
+
+                        <button type="button" id="recordBtn"
+                            class="voice-btn record"
+                            title="Enregistrer un vocal"
+                            aria-label="Enregistrer un vocal">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="2" width="6" height="12" rx="3"/>
+                                <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </button>
+
+                        <button type="button" id="stopBtn"
+                            class="voice-btn stop"
+                            disabled
+                            title="Arrêter l'enregistrement"
+                            aria-label="Arrêter l'enregistrement">
+
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="6" width="12" height="12" rx="2"/>
+                            </svg>
+                        </button>
+
+                        <span id="voiceStatus" class="voice-status" aria-live="polite">
+                            Enregistrer un message vocal
+                        </span>
+
+                        <button type="submit" class="send-btn"
+                            title="Envoyer" aria-label="Envoyer">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="voice-preview" id="voicePreview">
+                        <audio id="previewAudio" controls></audio>
+                    </div>
                 </form>
 
-                @error('body')
+                @if ($errors->any())
                     <div class="error">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <line x1="12" y1="8" x2="12" y2="12"/>
-                            <line x1="12" y1="16" x2="12.01" y2="16"/>
-                        </svg>
-                        {{ $message }}
+                        {{ $errors->first() }}
                     </div>
-                @enderror
+                @endif
             </div>
 
         </section>
     </main>
 
-    {{-- ═════════════════════════════════════════════
-         SCRIPT : auto-refresh + auto-scroll
-         ═════════════════════════════════════════════ --}}
     <script>
     document.addEventListener('DOMContentLoaded', function () {
+
+        // ── Sélection des éléments ──
         const container = document.getElementById('messagesContainer');
+        const form = document.getElementById('replyForm');
 
         if (!container) return;
 
         const fetchUrl = container.dataset.fetchUrl;
-        let isFetching = false;
-        let isInitialScrollDone = false;
 
-        // ✅ Scroll en bas immédiat
+        const recordBtn = document.getElementById('recordBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const voiceStatus = document.getElementById('voiceStatus');
+        const voicePreview = document.getElementById('voicePreview');
+        const previewAudio = document.getElementById('previewAudio');
+        const textarea = document.getElementById('messageBody');
+
+        // ── Variables d'état ──
+        let isFetching = false;
+        let mediaRecorder = null;
+        let audioStream = null;
+        let audioChunks = [];
+        let recordedBlob = null;
+        let recordingStartedAt = 0;
+        let recordingDuration = 0;
+        let previewUrl = null;
+
+        // ── Fonctions utilitaires ──
         function scrollToBottom(smooth = true) {
             if (smooth) {
                 container.scrollTo({
@@ -709,14 +710,8 @@
             }
         }
 
-        // ✅ Scroll initial (une seule fois)
-        if (!isInitialScrollDone) {
-            scrollToBottom(false);
-            isInitialScrollDone = true;
-        }
-
-        // ✅ Créer une bulle (miroir exact du Blade)
         function buildMessageRow(message, grouped, isAdmin) {
+
             const row = document.createElement('div');
 
             row.className = 'message ' +
@@ -725,48 +720,72 @@
 
             row.dataset.messageId = String(message.id);
 
-            const senderName = message.sender?.name || 'Utilisateur';
-
-            const initials = senderName
-                .trim()
-                .split(/\s+/)
-                .slice(0, 2)
-                .map(part => part.charAt(0))
-                .join('')
-                .toUpperCase();
+            const name = message.sender?.name || 'Utilisateur';
 
             const avatar = document.createElement('div');
             avatar.className = 'bubble-avatar';
-            avatar.textContent = initials;
+
+            avatar.textContent = name.trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(x => x[0])
+                .join('')
+                .toUpperCase();
 
             const bubble = document.createElement('div');
             bubble.className = 'bubble';
 
             const sender = document.createElement('span');
             sender.className = 'sender';
-            sender.textContent = senderName + ' (' +
+            sender.textContent = name + ' (' +
                 (isAdmin ? 'Administration' : 'Parent') + ')';
 
-            const body = document.createElement('p');
-            body.textContent = message.body || '';
+            bubble.appendChild(sender);
+
+            if (message.type === 'audio' && message.audio_url) {
+
+                const audio = document.createElement('audio');
+
+                audio.className = 'message-audio';
+                audio.controls = true;
+                audio.preload = 'metadata';
+                audio.src = message.audio_url;
+
+                bubble.appendChild(audio);
+
+                if (message.audio_duration) {
+                    const duration = document.createElement('span');
+                    duration.className = 'voice-duration';
+                    duration.textContent = message.audio_duration + ' seconde(s)';
+                    bubble.appendChild(duration);
+                }
+
+            } else if (message.body) {
+
+                const body = document.createElement('p');
+                body.textContent = message.body;
+                bubble.appendChild(body);
+            }
 
             const date = document.createElement('span');
             date.className = 'date';
             date.textContent = message.created_at || '';
 
-            bubble.append(sender, body, date);
+            bubble.appendChild(date);
             row.append(avatar, bubble);
 
             return row;
         }
 
-        // ✅ Rafraîchir les messages depuis l'API
+        // ── Rafraîchissement des messages ──
         async function refreshMessages() {
-            if (isFetching) return;
+
+            if (!fetchUrl || isFetching) return;
 
             isFetching = true;
 
             try {
+
                 const response = await fetch(fetchUrl, {
                     headers: {
                         'Accept': 'application/json',
@@ -783,18 +802,14 @@
                 const data = await response.json();
                 const messages = data.messages || [];
 
-                const currentRows =
-                    container.querySelectorAll('.message');
-
-                const currentIds = Array.from(currentRows).map(
-                    message => message.dataset.messageId
-                );
+                const currentIds = Array.from(
+                    container.querySelectorAll('.message')
+                ).map(row => row.dataset.messageId);
 
                 const newIds = messages.map(
                     message => String(message.id)
                 );
 
-                // ✅ Rien n'a changé → on sort
                 if (
                     currentIds.length === newIds.length &&
                     currentIds.every((id, index) => id === newIds[index])
@@ -802,64 +817,310 @@
                     return;
                 }
 
-                // ✅ On détecte si l'utilisateur est déjà en bas
                 const nearBottom =
                     container.scrollHeight -
                     container.scrollTop -
                     container.clientHeight < 120;
 
-                container.replaceChildren();
+                const appendOnly =
+                    currentIds.length <= newIds.length &&
+                    currentIds.every((id, index) => id === newIds[index]);
 
-                if (messages.length === 0) {
-                    const empty = document.createElement('div');
-                    empty.className = 'empty';
-                    empty.innerHTML =
-                        'Aucun message dans cette conversation.<br>Vous pouvez envoyer le premier message ci-dessous.';
-                    container.appendChild(empty);
-                    return;
+                if (appendOnly && currentIds.length > 0) {
+
+                    let previousRole =
+                        messages[currentIds.length - 1]?.sender?.role === 'admin'
+                            ? 'admin'
+                            : 'parent';
+
+                    messages.slice(currentIds.length).forEach(message => {
+
+                        const isAdmin = message.sender?.role === 'admin';
+                        const role = isAdmin ? 'admin' : 'parent';
+
+                        container.appendChild(
+                            buildMessageRow(
+                                message,
+                                role === previousRole,
+                                isAdmin
+                            )
+                        );
+
+                        previousRole = role;
+                    });
+
+                } else {
+
+                    container.replaceChildren();
+
+                    if (!messages.length) {
+
+                        const empty = document.createElement('div');
+                        empty.className = 'empty';
+
+                        empty.textContent =
+                            'Aucun message dans cette conversation. Vous pouvez envoyer le premier message ci-dessous.';
+
+                        container.appendChild(empty);
+
+                    } else {
+
+                        let previousRole = null;
+
+                        messages.forEach(message => {
+
+                            const isAdmin = message.sender?.role === 'admin';
+                            const role = isAdmin ? 'admin' : 'parent';
+
+                            container.appendChild(
+                                buildMessageRow(
+                                    message,
+                                    role === previousRole,
+                                    isAdmin
+                                )
+                            );
+
+                            previousRole = role;
+                        });
+                    }
                 }
 
-                // ✅ Reconstruction avec groupement
-                let previousRole = null;
-
-                messages.forEach(function (message) {
-                    const isAdmin =
-                        message.sender && message.sender.role === 'admin';
-                    const currentRole = isAdmin ? 'admin' : 'parent';
-                    const grouped = (currentRole === previousRole);
-                    previousRole = currentRole;
-
-                    const row = buildMessageRow(message, grouped, isAdmin);
-                    container.appendChild(row);
-                });
-
-                // ✅ Scroll intelligent
-                if (nearBottom || currentIds.length === 0) {
+                if (nearBottom || !currentIds.length) {
                     scrollToBottom(true);
                 }
 
             } catch (error) {
-                console.error(
-                    'Actualisation de la messagerie :',
-                    error
-                );
+
+                console.error('Actualisation de la messagerie :', error);
+
             } finally {
+
                 isFetching = false;
             }
         }
 
-        // ✅ Premier rafraîchissement puis polling toutes les 3s
-        refreshMessages();
-        setInterval(refreshMessages, 3000);
+        // ── Enregistrement vocal ──
+        if (form && recordBtn && stopBtn) {
 
-        // ✅ Auto-resize du textarea
-        const textarea = document.querySelector('.reply-section textarea');
-        if (textarea) {
-            textarea.addEventListener('input', function () {
-                this.style.height = 'auto';
-                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            recordBtn.addEventListener('click', async function () {
+
+                if (
+                    !navigator.mediaDevices?.getUserMedia ||
+                    !window.MediaRecorder
+                ) {
+                    alert("Ce navigateur ne prend pas en charge l'enregistrement vocal.");
+                    return;
+                }
+
+                try {
+
+                    audioStream =
+                        await navigator.mediaDevices.getUserMedia({
+                            audio: true
+                        });
+
+                    let options = {};
+
+                    if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+                        options.mimeType = 'audio/webm;codecs=opus';
+                    } else if (MediaRecorder.isTypeSupported('audio/webm')) {
+                        options.mimeType = 'audio/webm';
+                    } else if (MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')) {
+                        options.mimeType = 'audio/ogg;codecs=opus';
+                    }
+
+                    mediaRecorder = new MediaRecorder(audioStream, options);
+                    audioChunks = [];
+                    recordedBlob = null;
+
+                    mediaRecorder.ondataavailable = function (event) {
+                        if (event.data && event.data.size > 0) {
+                            audioChunks.push(event.data);
+                        }
+                    };
+
+                    mediaRecorder.onstop = function () {
+
+                        recordedBlob = new Blob(audioChunks, {
+                            type: mediaRecorder.mimeType || 'audio/webm'
+                        });
+
+                        recordingDuration = Math.max(
+                            1,
+                            Math.round(
+                                (Date.now() - recordingStartedAt) / 1000
+                            )
+                        );
+
+                        if (previewUrl) {
+                            URL.revokeObjectURL(previewUrl);
+                        }
+
+                        previewUrl = URL.createObjectURL(recordedBlob);
+                        previewAudio.src = previewUrl;
+                        voicePreview.style.display = 'block';
+
+                        voiceStatus.textContent =
+                            'Vocal prêt : ' + recordingDuration + ' seconde(s)';
+
+                        recordBtn.disabled = false;
+                        stopBtn.disabled = true;
+
+                        if (audioStream) {
+                            audioStream.getTracks().forEach(track => track.stop());
+                            audioStream = null;
+                        }
+                    };
+
+                    recordingStartedAt = Date.now();
+                    mediaRecorder.start();
+
+                    recordBtn.disabled = true;
+                    stopBtn.disabled = false;
+
+                    voicePreview.style.display = 'none';
+                    voiceStatus.textContent = 'Enregistrement en cours...';
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    if (audioStream) {
+                        audioStream.getTracks().forEach(track => track.stop());
+                        audioStream = null;
+                    }
+
+                    voiceStatus.textContent = 'Microphone indisponible';
+
+                    alert(
+                        "Accès au microphone impossible. Vérifiez les autorisations et utilisez HTTPS ou localhost."
+                    );
+                }
+            });
+
+            // Arrêter l'enregistrement
+            stopBtn.addEventListener('click', function () {
+
+                if (
+                    mediaRecorder &&
+                    mediaRecorder.state === 'recording'
+                ) {
+                    mediaRecorder.stop();
+                }
+            });
+
+            // Envoyer le message écrit ou vocal
+            form.addEventListener('submit', async function (event) {
+
+                event.preventDefault();
+
+                const body = textarea.value.trim();
+
+                if (!body && !recordedBlob) {
+                    alert('Écrivez un message ou enregistrez un vocal.');
+                    return;
+                }
+
+                if (
+                    mediaRecorder &&
+                    mediaRecorder.state === 'recording'
+                ) {
+                    alert("Arrêtez l'enregistrement avant l'envoi.");
+                    return;
+                }
+
+                const data = new FormData(form);
+
+                if (recordedBlob) {
+
+                    let extension = 'webm';
+
+                    if (recordedBlob.type.includes('ogg')) {
+                        extension = 'ogg';
+                    } else if (recordedBlob.type.includes('mp4')) {
+                        extension = 'm4a';
+                    }
+
+                    const audioFile = new File(
+                        [recordedBlob],
+                        'message.' + extension,
+                        { type: recordedBlob.type }
+                    );
+
+                    data.append('audio', audioFile);
+                    data.append('audio_duration', String(recordingDuration));
+                }
+
+                const sendButton = form.querySelector('.send-btn');
+
+                sendButton.disabled = true;
+                voiceStatus.textContent = 'Envoi en cours...';
+
+                try {
+
+                    const response = await fetch(form.action, {
+                        method: 'POST',
+                        body: data,
+                        credentials: 'same-origin',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    });
+
+                    if (!response.ok) {
+
+                        let message = "L'envoi a échoué.";
+
+                        try {
+                            const result = await response.json();
+
+                            if (result.errors) {
+                                message = Object.values(result.errors)
+                                    .flat()
+                                    .join('\n');
+                            } else if (result.message) {
+                                message = result.message;
+                            }
+
+                        } catch (_) {}
+
+                        throw new Error(message);
+                    }
+
+                    window.location.assign(
+                        response.url || window.location.href
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert(error.message || "L'envoi a échoué. Réessayez.");
+
+                    sendButton.disabled = false;
+                    voiceStatus.textContent = 'Vous pouvez réessayer.';
+                }
             });
         }
+
+        // ── Ajustement automatique de la zone de texte ──
+        if (textarea) {
+
+            textarea.addEventListener('input', function () {
+
+                this.style.height = 'auto';
+
+                this.style.height =
+                    Math.min(this.scrollHeight, 120) + 'px';
+            });
+        }
+
+        // ── Démarrage ──
+        scrollToBottom(false);
+        refreshMessages();
+
+        // Actualisation toutes les trois secondes
+        window.setInterval(refreshMessages, 3000);
     });
     </script>
 

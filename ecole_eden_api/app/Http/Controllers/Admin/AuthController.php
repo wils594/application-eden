@@ -21,12 +21,12 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials)) {
+        if (Auth::guard('web')->attempt($credentials)) {
             $request->session()->regenerate();
 
-            if (Auth::user()->role !== 'admin') {
-                Auth::logout();
-                $request->session()->invalidate();
+            if (Auth::guard('web')->user()->role !== 'admin') {
+                Auth::guard('web')->logout();
+
                 $request->session()->regenerateToken();
 
                 return back()->withErrors([
@@ -34,7 +34,7 @@ class AuthController extends Controller
                 ]);
             }
 
-            return redirect()->intended('/admin');
+            return redirect()->route('admin.dashboard');
         }
 
         return back()->withErrors([
@@ -44,9 +44,9 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
-        Auth::logout();
+        Auth::guard('web')->logout();
 
-        $request->session()->invalidate();
+        // On conserve la session de l'enseignant.
         $request->session()->regenerateToken();
 
         return redirect('/admin/login');

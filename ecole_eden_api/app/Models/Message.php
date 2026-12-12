@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -12,12 +11,16 @@ class Message extends Model
         'sender_id',
         'body',
         'read_at',
+        'type',
+        'audio_path',
+        'audio_duration',
     ];
 
     protected function casts(): array
     {
         return [
             'read_at' => 'datetime',
+            'audio_duration' => 'integer',
         ];
     }
 

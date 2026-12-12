@@ -41,4 +41,9 @@ Route::middleware('auth:sanctum')->group(function () {
         // Messagerie privée du parent connecté
     Route::get('/chat', [ChatController::class, 'index']);
     Route::post('/chat', [ChatController::class, 'store']);
+        // Messagerie privée audio du parent connecté
+    Route::get(
+    '/chat/{conversation}/messages/{message}/audio',
+        [ChatController::class, 'audio']
+    )->name('api.chat.audio');
 });
